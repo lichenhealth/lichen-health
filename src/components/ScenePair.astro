@@ -22,6 +22,7 @@ const hasImage = Astro.slots.has('image');
     {hasImage && <div class="sp-image"><slot name="image" /></div>}
     <div class="sp-mapcard">
       {eyebrow && <p class="sp-eyebrow">{eyebrow}</p>}
+      {eyebrow && <p class="sp-note">Real people, imagined journeys: inspired by real members, showing how Lichen is designed to work.</p>}
       <slot name="map" />
     </div>
     <p class="sp-cap"><slot name="capmap" /></p>
@@ -51,6 +52,11 @@ const hasImage = Astro.slots.has('image');
   .sp-eyebrow {
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--ink-faint); margin-bottom: var(--s-2);
+  }
+  /* Founder 2026-11-30: every story card says plainly what it is. */
+  .sp-note {
+    font-size: 12px; font-style: italic; line-height: 1.45;
+    color: var(--ink-muted); margin: calc(-1 * var(--s-1)) 0 var(--s-3);
   }
   /* DIRECT child only — the maps nest small svgs (the brain mark) that must
      keep their own size. */
