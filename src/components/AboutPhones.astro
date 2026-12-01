@@ -13,65 +13,12 @@
 // PhoneFrame supplies the authentic chrome: true 390:844 proportions, the
 // app's top bar and the real seven-door bottom nav.
 import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 ---
 <div class="ph-pair">
   <div class="ph-col">
-  <PhoneFrame initial="G" active="home" mark={false}>
-    <div class="ph-ai">
-      <span class="ph-ai-avatar">
-        <AppIcon name="brain" size={22} />
-        <span class="ph-ai-el">Si</span>
-      </span>
-      <p class="ph-ai-name">AI Assistant</p>
-      <p class="ph-ai-scope">Your Lichen Partner</p>
-    </div>
-    {/* The thread rail — the relationship is threaded by platform section
-        (General · Profile · Marketplace · Events · Calendar · Concierge),
-        each an icon circle; the open thread is lit. */}
-    <div class="ph-rail" aria-hidden="true">
-      <span class="ph-rail-circ is-on"><AppIcon name="brain" size={12} /></span>
-      <span class="ph-rail-circ"><AppIcon name="profile" size={12} /></span>
-      <span class="ph-rail-circ"><AppIcon name="store" size={12} /></span>
-      <span class="ph-rail-circ"><AppIcon name="rsvp" size={12} /></span>
-      <span class="ph-rail-circ"><AppIcon name="calendar" size={12} /></span>
-      <span class="ph-rail-circ"><AppIcon name="concierge" size={12} /></span>
-    </div>
-    <div class="ph-body ph-body--chat">
-      <p class="ph-spk">Claude · <em>AI Assistant</em></p>
-      <div class="ph-run">
-        <span class="ph-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="ph-bub ph-bub--match">
-          <p><strong><span class="ph-ref">Rosa</span> accepted your trade</strong> — her elderberry syrup for your garden hours, Thursday afternoon. And a gift matches what you&rsquo;re seeking: a <span class="ph-ref">cedar planter box</span>, offered by someone <span class="ph-ref">Melanie</span> trusts, four miles away.</p>
-        </div>
-      </div>
-      <div class="ph-run">
-        <span class="ph-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="ph-bub">
-          <p><strong>Tomorrow:</strong> your 3pm blood draw, then the Grange potluck at 5. Want the seed packets on your to-dos?</p>
-        </div>
-      </div>
-      <div class="ph-run ph-run--me">
-        <div class="ph-bub ph-bub--me">
-          <p>Yes — and put Thursday with Rosa on my calendar.</p>
-        </div>
-        <span class="ph-mini ph-mini--me">G</span>
-      </div>
-      <div class="ph-run">
-        <span class="ph-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="ph-bub">
-          <p>Done — seed packets are on tomorrow&rsquo;s list, and Thursday 2pm with Rosa is on your calendar. <span class="ph-done">✓</span></p>
-        </div>
-      </div>
-      <p class="ph-foot">Carbon decides; silicon organizes.</p>
-      <div class="ph-ask">
-        <span class="ph-ask-btn"><AppIcon name="image" size={14} /></span>
-        <span class="ph-ask-btn"><AppIcon name="mic" size={14} /></span>
-        <span class="ph-ask-input">Ask about any of this…</span>
-        <span class="ph-ask-send"><AppIcon name="send" size={12} /></span>
-      </div>
-    </div>
-  </PhoneFrame>
+  <PhoneShot src="/screens/about-brain.jpg" alt="A conversation with Claude, the Lichen assistant: it reports that Rosa accepted a trade and that a gift matches what the member was looking for, then puts Thursday with Rosa on their calendar." />
   <p class="ph-colcap">The assistant helps you live most fully, organizing your needs digitally so you can spend your time more organically.</p>
   </div>
 

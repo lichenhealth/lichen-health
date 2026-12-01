@@ -7,7 +7,7 @@
 // holds a member profile of her own on Lichen (Figma Lichen Pitch
 // Collateral, node 700:1612) — the same multi-species-membership pattern
 // as Tango — and the value she creates flows back to her own protection.
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
@@ -38,43 +38,7 @@ const PLANTS = '#98BE4D';
     <text x="250" y="244" font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor="middle">led by her indigenous stewards</text>
   </svg>
 
-  <PhoneFrame slot="phone" initial="H" active="home" mark={false}>
-    <div class="hua">
-      <div class="hua-head">
-        <span class="hua-ava"><AppIcon name="leaf" size={16} /></span>
-        <div>
-          <p class="hua-name">Huachuma Foundation</p>
-          <p class="hua-sub">Community</p>
-        </div>
-      </div>
-
-      {/* The real community-page grammar (2026-10-05): presence in the
-          platform's own words, then the icon-row doors into her rooms. */}
-      <p class="hua-present">Two of her stewards are present.</p>
-      <div class="hua-doors" aria-hidden="true">
-        <span class="hua-door"><span class="hua-door-circ"><AppIcon name="chat" size={12} /></span><em>Chat</em></span>
-        <span class="hua-door"><span class="hua-door-circ"><AppIcon name="rsvp" size={12} /></span><em>Events</em></span>
-        <span class="hua-door"><span class="hua-door-circ"><AppIcon name="book" size={12} /></span><em>Library</em></span>
-        <span class="hua-door"><span class="hua-door-circ"><AppIcon name="member-heart" size={12} /></span><em>Members</em></span>
-      </div>
-
-      <div class="hua-card">
-        <p class="hua-card-h">Huachuma Wisdom</p>
-        <p class="hua-card-body">Join us for an immersive 6-month exploration into the profound world of Huachuma — a blend of historical, scientific, spiritual and practical knowledge, guiding participants.</p>
-      </div>
-      <div class="hua-card">
-        <p class="hua-card-h">Huachuma Planting Party <em>(in Peru!)</em></p>
-        <p class="hua-card-body">Dates are set for our annual planting. Huachuma has enough reserves to offer limited scholarship spots for those who cannot afford air fare.</p>
-      </div>
-
-      <div class="hua-cy">
-        <span class="hua-cy-label">Current-cy attributed to Huachuma</span>
-        <span class="hua-cy-amt"><svg class="hua-bolt" viewBox="0 0 24 24" fill="none"><path d="M13.5 3 6 13.5h4.8L10.5 21 18 10.5h-4.8L13.5 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>2,140</span>
-        <span class="hua-cy-note">funding this quarter&rsquo;s planting</span>
-      </div>
-      <p class="hua-foot">We don&rsquo;t give Huachuma a seat at the table. We benefit from having it there.</p>
-    </div>
-  </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-huachuma.jpg" alt="The Huachuma Foundation’s community page on Lichen, with its own feed of teachings and its annual planting." />
 
   <Fragment slot="capmap">
     San Pedro cactus has been used for centuries to heal trauma, restore spiritual

@@ -1,0 +1,74 @@
+---
+// A REAL SCREENSHOT IN THE PHONE SHELL (founder 2026-12-01, applying for a
+// role at Anthropic: "update the mockups on lichen.health/about… showcase
+// what we've already built", choosing "real screens, keep stories"). The
+// hand-built PhoneFrame mocks gave way to captures of the live platform,
+// wherever the feature is live.
+//
+// The shell keeps PhoneFrame's true 390:844 proportions and its real iPhone
+// status bar; the screenshot (captured at 390×812 @2x, the app's own top bar
+// and bottom nav included) fills the rest, so the phone is never taller than
+// a phone. Captures live in the APP repo's public/screens/ (Vercel serves
+// /screens/* from there). Recapture protocol + the private demo cast they're
+// taken from: mobilewebapp supabase/about_demo_world.sql.
+export interface Props { src: string; alt: string; w?: number; tag?: string }
+const { src, alt, w = 300, tag = 'Live on Lichen · example members' } = Astro.props;
+---
+<figure class="pshot-wrap">
+<div class={'pshot' + (w < 260 ? ' pshot--narrow' : '')} style={`width:${w}px`}>
+  <div class="pshot-status" aria-hidden="true">
+    <span class="pshot-time">9:41</span>
+    <span class="pshot-notch"></span>
+    <span class="pshot-sicons">
+      <svg class="pshot-cell" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.8"/></svg>
+      <svg class="pshot-wifi" viewBox="0 0 16 12" fill="currentColor"><circle cx="8" cy="10.4" r="1.5"/><path d="M8 6.9c1.5 0 2.86.6 3.86 1.56l-1.44 1.44A3.5 3.5 0 0 0 8 8.9c-.94 0-1.8.37-2.42 1l-1.44-1.44A5.45 5.45 0 0 1 8 6.9z"/><path d="M8 3.2c2.5 0 4.77 1 6.43 2.6l-1.42 1.42A6.98 6.98 0 0 0 8 5.2c-1.96 0-3.74.8-5.01 2.02L1.57 5.8A9 9 0 0 1 8 3.2z"/></svg>
+      <svg class="pshot-batt" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="12" height="8" rx="1.8" fill="currentColor"/><path d="M22.8 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor" opacity="0.4"/></svg>
+    </span>
+  </div>
+  <img class="pshot-img" src={src} alt={alt} loading="lazy" decoding="async" />
+</div>
+<figcaption class="pshot-tag"><span class="pshot-dot" aria-hidden="true"></span>{tag}</figcaption>
+</figure>
+
+<style>
+  .pshot-wrap { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pshot-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .pshot-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green, #7FA35B); }
+  .pshot {
+    aspect-ratio: 390 / 844;
+    border: 4px solid #1a1a1a; border-radius: 19px;
+    background: var(--bone); overflow: hidden;
+    box-shadow: 0 18px 44px rgba(18, 24, 28, 0.22);
+    display: flex; flex-direction: column;
+  }
+  .pshot-status { position: relative; height: 24px; flex-shrink: 0; }
+  .pshot-notch {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 0;
+    width: 78px; height: 13px; background: #1a1a1a; border-radius: 0 0 9px 9px;
+  }
+  .pshot-time {
+    position: absolute; left: 15px; top: 55%; transform: translateY(-50%);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .pshot-sicons {
+    position: absolute; right: 11px; top: 55%; transform: translateY(-50%);
+    display: flex; align-items: center; gap: 3.5px; color: var(--ink);
+  }
+  .pshot-cell { width: 12px; height: 8px; }
+  .pshot-wifi { width: 11px; height: 8.5px; }
+  .pshot-batt { width: 17px; height: 8.5px; }
+  .pshot-img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; display: block; }
+  .pshot--narrow { border-width: 3px; border-radius: 15px; }
+  .pshot--narrow .pshot-status { height: 18px; }
+  .pshot--narrow .pshot-notch { width: 62px; height: 11px; }
+  .pshot--narrow .pshot-time { font-size: 8.5px; left: 11px; }
+  .pshot--narrow .pshot-sicons { right: 8px; gap: 2.5px; }
+  .pshot--narrow .pshot-cell { width: 10px; }
+  .pshot--narrow .pshot-wifi { width: 9.5px; }
+  .pshot--narrow .pshot-batt { width: 14px; }
+</style>

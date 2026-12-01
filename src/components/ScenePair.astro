@@ -22,7 +22,7 @@ const hasImage = Astro.slots.has('image');
     {hasImage && <div class="sp-image"><slot name="image" /></div>}
     <div class="sp-mapcard">
       {eyebrow && <p class="sp-eyebrow">{eyebrow}</p>}
-      {eyebrow && <p class="sp-note">Real people, imagined journeys: inspired by real members, showing how Lichen is designed to work.</p>}
+      {eyebrow && <p class="sp-note">Real people, imagined journeys: inspired by real members. Screens marked “Live on Lichen” are captured from the platform as it runs today.</p>}
       <slot name="map" />
     </div>
     <p class="sp-cap"><slot name="capmap" /></p>

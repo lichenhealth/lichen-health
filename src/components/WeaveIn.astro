@@ -10,7 +10,7 @@
 // it — Four Winds as the land-trust partner, Audacity Lab as an organization,
 // a community, and a partner using the pilot. Keep the rungs generic here and
 // let the deck name names.
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 const W = 232;
 ---
@@ -21,37 +21,7 @@ const W = 232;
     <div class="wvin__phone">
       {/* Profile left the mobile nav 2026-09-13 (it lives in the hamburger
           now) — Lichen is the honest lit door for a member's own screen. */}
-      <PhoneFrame initial="R" active="home" mark={false} w={W}>
-        <div class="wv-head">
-          <span class="wv-ava">R</span>
-          <span>
-            <p class="wv-name">Rosa Vega</p>
-            <p class="wv-sub">Herbalist · Bailey, Colorado</p>
-          </span>
-        </div>
-        <div class="wv-signals">
-          <span><AppIcon name="check" size={11} /> Member</span>
-          <span class="is-on"><AppIcon name="user-multiple" size={11} /> In your My-celium</span>
-        </div>
-        {/* The member page's real doors (2026-10-05): trust the person,
-            recommend, message, book — person-to-person, never a score. */}
-        <div class="wv-mdoors" aria-hidden="true">
-          <span><span class="wv-door"><AppIcon name="shield-user" size={12} /></span><em>Trust</em></span>
-          <span><span class="wv-door"><AppIcon name="thumbs-up" size={12} /></span><em>Recommend</em></span>
-          <span><span class="wv-door"><AppIcon name="chat" size={12} /></span><em>Message</em></span>
-          <span><span class="wv-door"><AppIcon name="calendar" size={12} /></span><em>Book</em></span>
-        </div>
-        <div class="wv-body">
-          <p class="wv-lbl">What I offer</p>
-          <div class="wv-chips">
-            <span>Elderberry syrup</span><span>Herbal consults</span><span>Garden hours</span>
-          </div>
-          <p class="wv-lbl">This week</p>
-          <div class="wv-card"><p><strong>A trade closed</strong> — syrup for four hours in the greenhouse.</p></div>
-          <div class="wv-card"><p><strong>Current-cy received</strong> — $60, from the Grange&rsquo;s harvest fund.</p></div>
-          <p class="wv-vanity">lichen.health/book/rosa/herbal-consult</p>
-        </div>
-      </PhoneFrame>
+      <PhoneShot src="/screens/about-rosa.jpg" alt="Rosa Vega’s member page on Lichen: herbalist in Bailey, Colorado, a bookable Herbal consult, Message, My-celium and Trusted signals, and her elderberry syrup offered on a sliding scale." w={W} />
     </div>
     <div class="wvin__copy">
       <p class="wvin__n">One</p>
@@ -63,30 +33,7 @@ const W = 232;
   <!-- 2 · GROUP -->
   <div class="wvin__row wvin__row--flip">
     <div class="wvin__phone">
-      <PhoneFrame initial="G" active="home" mark={false} w={W}>
-        <div class="wv-head">
-          <span class="wv-ava wv-ava--sq">TC</span>
-          <span>
-            <p class="wv-name">The Trail Crew</p>
-            <p class="wv-sub">Group <AppIcon name="groups" size={12} /> · part of Pine Valley Grange</p>
-          </span>
-        </div>
-        <div class="wv-doors">
-          <span><span class="wv-door"><AppIcon name="chat" size={12} /></span><em>Chat</em></span>
-          <span><span class="wv-door"><AppIcon name="calendar" size={12} /></span><em>Find a time</em></span>
-          <span><span class="wv-door"><AppIcon name="rsvp" size={12} /></span><em>Events</em></span>
-          <span><span class="wv-door"><AppIcon name="member-heart" size={12} /></span><em>Members</em></span>
-        </div>
-        <div class="wv-body">
-          <div class="wv-free"><p><strong>Everyone&rsquo;s free</strong> — Saturday, 9am to noon.</p></div>
-          <div class="wv-card"><p><strong>Work party at the north gate</strong> — bring loppers. Six going, two maybe.</p></div>
-          <div class="wv-card"><p>Borrowed the Grange&rsquo;s chipper for the weekend. Back Sunday.</p></div>
-          <div class="wv-chatline">
-            <span class="wv-chat-ava" aria-hidden="true">S</span>
-            <p><span class="wv-chat-who">Sam <em>· in Chat</em></span>Chipper&rsquo;s gassed up. Meet at the kiosk at 8:45 — coffee&rsquo;s on me.</p>
-          </div>
-        </div>
-      </PhoneFrame>
+      <PhoneShot src="/screens/about-trail-crew.jpg" alt="The Trail Crew, a group nested in Pine Valley Grange: its doors and a post about Saturday’s work party at the north gate." w={W} />
     </div>
     <div class="wvin__copy">
       <p class="wvin__n">Two</p>
@@ -98,28 +45,7 @@ const W = 232;
   <!-- 3 · COMMUNITY -->
   <div class="wvin__row">
     <div class="wvin__phone">
-      <PhoneFrame initial="G" active="home" mark={false} w={W}>
-        <div class="wv-head">
-          <span class="wv-ava wv-ava--sq">PV</span>
-          <span>
-            <p class="wv-name">Pine Valley Grange</p>
-            <p class="wv-sub">Community <AppIcon name="user-multiple" size={12} /></p>
-          </span>
-        </div>
-        <p class="wv-awake">Two in Pine Valley Grange are present.</p>
-        <div class="wv-doors">
-          <span><span class="wv-door"><AppIcon name="chat" size={12} /></span><em>Chat</em></span>
-          <span><span class="wv-door"><AppIcon name="store" size={12} /></span><em>Market</em></span>
-          <span><span class="wv-door"><AppIcon name="rsvp" size={12} /></span><em>Events</em></span>
-          <span><span class="wv-door"><AppIcon name="groups" size={12} /></span><em>Groups</em></span>
-        </div>
-        <div class="wv-body">
-          <div class="wv-card"><p><strong>Potluck &amp; seed swap</strong> — Thursday, 5pm at the hall.</p></div>
-          <div class="wv-card"><p><strong>The tool library is open Saturdays</strong> — drills, ladders, canning rigs. <span class="wv-mode">Lend</span></p></div>
-          <div class="wv-card wv-card--desk"><p><strong>Two waiting at the door</strong> — both woven in by members you trust.</p></div>
-          <p class="wv-treas"><svg class="wv-bolt" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 3 6 13.5h4.8L10.5 21 18 10.5h-4.8L13.5 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>312 in the harvest-fund treasury</p>
-        </div>
-      </PhoneFrame>
+      <PhoneShot src="/screens/about-grange.jpg" alt="Pine Valley Grange’s community page on Lichen: doors into its feed, chat and marketplace, and a gift from one neighbor to another." w={W} />
     </div>
     <div class="wvin__copy">
       <p class="wvin__n">Three</p>
@@ -131,24 +57,7 @@ const W = 232;
   <!-- 4 · ORGANIZATION -->
   <div class="wvin__row wvin__row--flip">
     <div class="wvin__phone">
-      <PhoneFrame initial="C" active="home" mark={false} w={W}>
-        <div class="wv-web">
-          <p class="wv-weblbl">Your page, on the open web</p>
-          <p class="wv-name wv-name--lg">Countryman Stables</p>
-          <p class="wv-sub">A family-owned hunter/jumper barn since 1981</p>
-          <span class="wv-cta">Call the barn</span>
-        </div>
-        <div class="wv-body">
-          <p class="wv-lbl">What we offer</p>
-          <div class="wv-rows">
-            <p><span>Full-care boarding</span><em>$850/mo</em></p>
-            <p><span>Private lesson</span><em>$75</em></p>
-            <p><span>Summer camp week</span><em>$425</em></p>
-          </div>
-          <div class="wv-card"><p><strong>Bookable sessions</strong> — riders pick a time from the barn&rsquo;s real calendar.</p></div>
-          <p class="wv-floor">Powered by Lichen · Want to join our community? <span>Request an invite</span></p>
-        </div>
-      </PhoneFrame>
+      <PhoneShot src="/screens/about-countryman.jpg" tag="Live on Lichen · a real site" alt="Countryman Stables’ own website, built and hosted on Lichen: a full-bleed photo of a rider over a jump and the barn’s story." w={W} />
     </div>
     <div class="wvin__copy">
       <p class="wvin__n">Four</p>
@@ -160,27 +69,7 @@ const W = 232;
   <!-- 5 · PLACE + LAND TRUST -->
   <div class="wvin__row">
     <div class="wvin__phone">
-      <PhoneFrame initial="S" active="maps" mark={false} w={W}>
-        <div class="wv-head">
-          <span class="wv-ava wv-ava--sq">SS</span>
-          <span>
-            <p class="wv-name">Stillwater Sanctuary</p>
-            <p class="wv-sub">Place <AppIcon name="location" size={12} /> · 42 acres</p>
-          </span>
-        </div>
-        <p class="wv-trust"><AppIcon name="leaf" size={11} /> Held in the Lichen Land Trust</p>
-        <div class="wv-body">
-          <p class="wv-lbl">Rooms &amp; things</p>
-          <div class="wv-rows wv-rows--book">
-            <p><span><AppIcon name="location" size={11} /> The Pavilion</span><em>Request</em></p>
-            <p><span><AppIcon name="location" size={11} /> Journey Room</span><em>Book</em></p>
-            <p><span><AppIcon name="store" size={11} /> Dinner service, 40</span><em>Book</em></p>
-            <p><span><AppIcon name="store" size={11} /> Farm truck</span><em>Request</em></p>
-          </div>
-          <div class="wv-card"><p><strong>This weekend</strong> — a men&rsquo;s grief retreat has the Pavilion. Two beds unclaimed.</p></div>
-          <div class="wv-card"><p><strong>Volunteer day, Oct 18</strong> — creek restoration with the water stewards. Lunch from the garden.</p></div>
-        </div>
-      </PhoneFrame>
+      <PhoneShot src="/screens/about-stillwater.jpg" alt="Stillwater Sanctuary, a place on Lichen: its feed of volunteer days and retreats, and its bookable areas and things — the Pavilion, the Journey Room, dinner service for 40 and the farm truck, each with Book or Request." w={W} />
     </div>
     <div class="wvin__copy">
       <p class="wvin__n">Five</p>

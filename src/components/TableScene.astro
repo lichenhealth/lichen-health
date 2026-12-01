@@ -3,7 +3,7 @@
 // the table's story up where Tango is"). Its map beside the screen that makes
 // it real — a marketplace listing the assistant has already matched, with the
 // delivery route it drew.
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
@@ -44,52 +44,7 @@ const TABLE_STOPS: Stop[] = [
     ))}
   </svg>
 
-  <PhoneFrame slot="phone" initial="J" active="home" mark={false}>
-    <div class="tbl">
-      {/* The person's MARKETPLACE assistant thread (founder 2026-10-05:
-          "the assistant at the top… summaries coming in from different
-          aspects of the platform", with a worded way back): back chip in
-          the app's own grammar, then the assistant's head, then its
-          briefing. */}
-      <span class="tbl-back">&larr; Back to Marketplace</span>
-      <div class="tbl-ai">
-        <span class="tbl-ai-avatar"><AppIcon name="brain" size={16} /><span class="tbl-ai-el">Si</span></span>
-        <div>
-          <p class="tbl-ai-name">AI Assistant</p>
-          <p class="tbl-ai-scope">Your Marketplace Thread</p>
-        </div>
-      </div>
-
-      <img class="tbl-photo" src="/img/2026/01/table-listing.jpg" alt="A hand-built wooden dining table." loading="lazy" />
-      <p class="tbl-title">Hand-built white oak table</p>
-      <p class="tbl-offer">Gift · Lichen routes <span class="tbl-by">by Marco Ruiz</span></p>
-
-      <div class="tbl-match">
-        <span class="tbl-match-brain"><AppIcon name="brain" size={13} /></span>
-        <div>
-          <p class="tbl-match-line"><strong>Matched to the Alvarez family</strong> — the dimensions fit their kitchen, and the style matches what they keep.</p>
-        </div>
-      </div>
-
-      <p class="tbl-label">The route I drew</p>
-      <div class="tbl-route">
-        <p class="tbl-stop"><span>1</span> Load clean food at River &amp; Root Farm</p>
-        <p class="tbl-stop"><span>2</span> Two deliveries on the way — one paid, one carried</p>
-        <p class="tbl-stop tbl-stop--end"><span>3</span> Home, with the table</p>
-      </div>
-      <p class="tbl-foot">41 miles · borrowed truck, approved by Sandoval Hauling</p>
-
-      {/* The exchange CLOSES on the platform's real grammar: both parties
-          say done, and only then does the ledger speak (2026-10-05 fill). */}
-      <div class="tbl-done">
-        <p><strong>Both marked it done</strong> <span class="tbl-done-tick">✓</span> — the table is home, and Marco&rsquo;s craft is honored in his ledger.</p>
-      </div>
-      <div class="tbl-note">
-        <span class="tbl-note-ava" aria-hidden="true">MA</span>
-        <p><span class="tbl-note-who">María Alvarez <em>· in Chat</em></span>The kitchen finally feels finished. The kids did homework on it tonight. Thank you, Marco.</p>
-      </div>
-    </div>
-  </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-oak-table.jpg" alt="A gift on Lichen: Marco Ruiz’s hand-built white oak table, shared with Pine Valley Grange — the photo, his words, and “Trusted by Rosa Vega, someone you trust” lighting up the trust signal." />
 
   <Fragment slot="capmap">
     In the current economy the table goes to whoever browses at the right moment and pays.

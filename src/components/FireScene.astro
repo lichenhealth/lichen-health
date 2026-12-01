@@ -2,7 +2,7 @@
 // Chronically undervalued — the firefighters' retreat. The map beside the
 // find-a-time that made it possible: one shared window across a whole
 // station's rotations (founder 2026-08-05).
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
@@ -69,51 +69,7 @@ const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       <text x="72" y="310" font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor="middle">preserves cacti in Peru</text>
     </svg>
 
-  <PhoneFrame slot="phone" initial="R" active="calendar" mark={false}>
-    <div class="fir">
-      <p class="fir-title">Find a time</p>
-      <p class="fir-sub">Station 12 &middot; 34 people &middot; 3 nights</p>
-
-      <div class="fir-grid">
-        <div class="fir-row fir-row--head">
-          <span class="fir-who"></span>
-          {DAYS.map((d) => <span class="fir-day">{d}</span>)}
-        </div>
-        {CREW.map((c) => (
-          <div class="fir-row">
-            <span class="fir-who">{c.who}</span>
-            {DAYS.map((_, i) => (
-              <span class={'fir-cell' + (c.busy.includes(i) ? ' is-busy' : ' is-free')}></span>
-            ))}
-          </div>
-        ))}
-      </div>
-
-      {/* Find-a-time's real honesty rule: the legend names its coverage —
-          shading only claims what members actually shared (2026-10-05). */}
-      <p class="fir-legend">Going on 31 of 34 members&rsquo; shared hours — three haven&rsquo;t set any yet.</p>
-
-      <div class="fir-found">
-        <span class="fir-found-brain"><AppIcon name="brain" size={13} /></span>
-        <p><strong>Thursday to Sunday works for everyone</strong> — the only window all four rotations share this quarter.</p>
-      </div>
-
-      <div class="fir-book">
-        <p class="fir-book-name">Heroes Journey Center</p>
-        <p class="fir-book-line">3 nights &middot; 34 guests &middot; 22 miles away</p>
-        <p class="fir-book-cost">
-          <span class="fir-cost-gift">A donor covers the healers</span>
-          <span class="fir-cost-com">The commons carries the rest</span>
-        </p>
-      </div>
-      <span class="fir-cta">Hold these dates</span>
-
-      <div class="fir-msg">
-        <span class="fir-msg-ava" aria-hidden="true">CR</span>
-        <p><span class="fir-msg-who">Capt. Reyes <em>· Station 12 chat</em></span>Held. Rotations are covered — medics swap with Ladder 4 and nobody loses a shift.</p>
-      </div>
-    </div>
-  </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-find-a-time.jpg" alt="Lichen’s calendar with Station 12’s shared calendar on and “Everyone free?” shading the hours its members have shared, so a time that works for the crew is easy to see." />
 
   <Fragment slot="capmap">
     First responders absorb trauma on behalf of their communities — call after call, shift

@@ -8,7 +8,7 @@
 // (montessorionwheels.org: Denver mobile-classroom Montessori for BIPOC and
 // low-income families; MoW is also AMH's named partner). Off by default so
 // the About page's scene is unchanged; the phone side never changes.
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 import ScenePair from './ScenePair.astro';
 export interface Props { kids?: boolean; firstResponder?: boolean }
@@ -80,55 +80,7 @@ const BOOKED = new Set(['21', '22', '23', '24', '28', '29', '30']);
         ))}
       </svg>
 
-  <PhoneFrame slot="phone" initial="T" active="calendar">
-      <AppIcon slot="center" name="calendar" size={26} />
-      <div class="tx-head">
-        <div>
-          <p class="tx-title">Equine Energy Healing</p>
-          <p class="tx-sub">with <span class="tx-link">Rick Smith</span></p>
-        </div>
-      </div>
-      <div class="tx-body">
-        <div class="tx-photos">
-          <img src="/img/2026/01/tango-bodywork.jpg" alt="Hands resting on a chestnut horse's coat during an energy-healing session." loading="lazy" />
-          <img src="/img/2026/01/tango-rick.jpg" alt="Rick Smith standing with a horse." loading="lazy" />
-        </div>
-        <div class="tx-wallet">
-          <span class="tx-wallet-name">Perfect Tango</span>
-          <span class="tx-wallet-right">
-            <span class="tx-wallet-label">Available Current-cy</span>
-            <span class="tx-wallet-bal">
-              {/* A current, not a dollar — money isn't the only currency. */}
-              <svg class="tx-bolt" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M13.5 3 6 13.5h4.8L10.5 21 18 10.5h-4.8L13.5 3Z"
-                  stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-              </svg>975
-            </span>
-          </span>
-        </div>
-        <p class="tx-mon">April 2026</p>
-        <p class="tx-free">Times that work for Tango and Rick</p>
-        <table class="tx-cal" aria-label="April 2026 — Tango's booked care days highlighted">
-          <thead><tr>{['S','M','T','W','T','F','S'].map((d) => <th>{d}</th>)}</tr></thead>
-          <tbody>
-            {APRIL.map((week) => (
-              <tr>{week.map((d) => (
-                <td class={d && BOOKED.has(d) ? 'is-on' : ''}>{d}</td>
-              ))}</tr>
-            ))}
-          </tbody>
-        </table>
-        <span class="tx-book">Book session</span>
-        <div class="tx-msg">
-          <span class="tx-msg-ava" aria-hidden="true">ER</span>
-          <div class="tx-msg-main">
-            <p class="tx-msg-who">Elizabeth Resager <em>· in Chat</em></p>
-            <p class="tx-msg-text">She&rsquo;ll need the usual bi-weekly clearing of what she&rsquo;s taken on from her Equine Therapy clients, plus wound healing on the left hind.</p>
-            <span class="tx-msg-reply">Reply to Elizabeth in Chat &rarr;</span>
-          </div>
-        </div>
-      </div>
-    </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-booking-rick.jpg" alt="Rick Smith’s public booking page on Lichen: Equine Energy Healing, one hour, $90, at the barn — with a month of open days to pick from, in the visitor’s own time zone." />
 
   <Fragment slot="capmap">
     Therapy animals do profound healing work, absorbing and transmuting the emotional
@@ -143,8 +95,8 @@ const BOOKED = new Set(['21', '22', '23', '24', '28', '29', '30']);
     )}
   </Fragment>
   <Fragment slot="capphone">
-    And what she earns comes back to her: Elizabeth&rsquo;s note arrives in Chat, the sessions
-    land on Tango&rsquo;s calendar, and her own Current-cy pays for the care — one platform
+    And what she earns comes back to her: her steward books Rick from his own Lichen page,
+    the sessions land on Tango&rsquo;s calendar, and her own Current-cy pays for the care — one platform
     carrying the conversation, the schedule and the exchange. When every contribution is
     valued — human or otherwise — the whole ecosystem thrives.
   </Fragment>

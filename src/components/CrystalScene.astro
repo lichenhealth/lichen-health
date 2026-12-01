@@ -8,7 +8,7 @@
 // holding — the company doesn't lose its founder, and the founder doesn't
 // lose herself. "Healing isn't a benefit. It's how the ecosystem protects
 // what it's building."
-import PhoneFrame from './PhoneFrame.astro';
+import PhoneShot from './PhoneShot.astro';
 import AppIcon from './AppIcon.astro';
 import ScenePair from './ScenePair.astro';
 ---
@@ -44,49 +44,7 @@ import ScenePair from './ScenePair.astro';
     <text x="250" y="248" font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor="middle">steady — the company keeps its founder</text>
   </svg>
 
-  <PhoneFrame slot="phone" initial="C" active="concierge" mark={false}>
-    <div class="cry">
-      <div class="cry-ai">
-        <span class="cry-ai-avatar">
-          <AppIcon name="brain" size={22} />
-          <span class="cry-ai-el">Si</span>
-        </span>
-        <p class="cry-ai-name">AI Assistant</p>
-        <p class="cry-ai-scope">Your Lichen Partner</p>
-      </div>
-
-      {/* The feed's real grammar (2026-10-05): a two-sided conversation —
-          Crystal flags it HERSELF in her own bubble, and every reply wears
-          its speaker. */}
-      <div class="cry-run cry-run--me">
-        <div class="cry-bub cry-bub--me">
-          <p>I&rsquo;m not in crisis — but I&rsquo;m eroding. Two years of carrying this company. Flagging it before it becomes one.</p>
-        </div>
-        <span class="cry-mini cry-mini--me">C</span>
-      </div>
-      <p class="cry-spk">Claude · <em>AI Assistant</em></p>
-      <div class="cry-run">
-        <span class="cry-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="cry-bub cry-bub--match">
-          <p><strong>Heard — and your team assembled fast:</strong> a somatic therapist, a naturopath and <span class="cry-ref">Payton Slawinski</span>, your founder coach. Feeling seen and not alone is powerful medicine.</p>
-        </div>
-      </div>
-      <div class="cry-run">
-        <span class="cry-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="cry-bub">
-          <p><strong>A Founder Support Group</strong> meets weekly, via Community — builders who know exactly what this erosion feels like. You&rsquo;re not the only one carrying this.</p>
-          <span class="cry-chip">Join the group &rarr;</span>
-        </div>
-      </div>
-      <div class="cry-run">
-        <span class="cry-mini"><AppIcon name="brain" size={11} /></span>
-        <div class="cry-bub">
-          <p><strong>Six weeks in:</strong> weekly somatic sessions, a supplement protocol, adjusted sleep, a standing coach call. Your Imagine advisor is looped in on capacity, never on clinical details.</p>
-        </div>
-      </div>
-      <p class="cry-foot">Healing isn&rsquo;t a benefit. It&rsquo;s how the ecosystem protects what it&rsquo;s building.</p>
-    </div>
-  </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-brain-care.jpg" alt="A Concierge conversation with Claude: a member flags that they are wearing down, and Claude names the quiet threads on their Web of Wellbeing and offers small next steps — a note to their care team, a support group, an afternoon of rest." />
 
   <Fragment slot="capmap">
     The kind of depletion that doesn&rsquo;t show up in a board meeting — it just quietly
