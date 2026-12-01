@@ -25,13 +25,16 @@ const TABLE_STOPS: Stop[] = [
 ---
 <ScenePair eyebrow="The table's journey">
   <img slot="image" src="https://images.unsplash.com/photo-1792357486874-a8e1ed6074b6?w=1400&q=80&auto=format&fit=crop" alt="Two neighbors in a sunlit garden, one handing the other a few freshly picked apples." loading="lazy" />
-  <svg slot="map" viewBox="-20 -20 364 402" role="img"
+  <svg slot="map" viewBox="-36 -20 380 402" role="img"
     aria-label="A map route: a beetle-killed tree cleared by a fire-mitigation volunteer, carried by a weekend volunteer trucker to the artisan, whose table goes to a farm in trade for produce and honey. A neighbor buys the farm’s produce, and a family receives donated fresh food along the trucker’s route.">
     <path d="M-10,96 q45,-14 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.55" />
     <path d="M-10,160 q45,12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.45" />
     <path d="M-10,244 q45,-8 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
     <path d="M44,40 C100,-8 180,0 210,52 C244,72 150,86 110,110 C78,130 190,112 236,132 C276,154 150,156 110,182 C78,204 190,190 236,210 C278,232 190,252 150,270 C110,300 170,312 196,336"
       fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
+    <path d="M178,342 C60,372 -20,344 -20,250 L-20,110 C-20,62 -2,44 26,40"
+      fill="none" stroke={PLANTS} stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round" opacity="0.9" />
+    <text x="-29" y="196" font-size="8.5" font-style="italic" fill={PLANTS} text-anchor="middle" transform="rotate(-90 -29 196)">native trees replanted</text>
     {TABLE_STOPS.map((s) => (
       <g>
         <circle cx={s.x} cy={s.y} r="16" fill="var(--bone-warm)" stroke="var(--bone-edge)" stroke-width="1.2" />
