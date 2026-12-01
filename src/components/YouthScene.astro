@@ -7,8 +7,7 @@
 // the platform's own doctrine: a web woven by their guardians, making and
 // learning instead of a feed, no marketplace and no money, no counts to
 // perform for. Their contributions are still counted in their own name.
-import PhoneFrame from './PhoneFrame.astro';
-import AppIcon from './AppIcon.astro';
+import PhoneShot from './PhoneShot.astro';
 import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
 interface Stop {
@@ -45,57 +44,7 @@ const YOUTH_STOPS: Stop[] = [
     ))}
   </svg>
 
-  <PhoneFrame slot="phone" initial="R" active="home" mark={false}>
-    <div class="yth">
-      <div class="yth-id">
-        <span class="yth-ava">R</span>
-        <div>
-          <p class="yth-name">Ruby &middot; 11</p>
-          <p class="yth-guard">Woven by <span class="yth-ref">Melanie</span> &amp; <span class="yth-ref">Tom</span></p>
-        </div>
-      </div>
-
-      <div class="yth-doors" aria-hidden="true">
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="graduation-cap" size={13} /></span><em>Learn</em></span>
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="palette" size={13} /></span><em>Make</em></span>
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="leaf" size={13} /></span><em>Grow</em></span>
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="store" size={13} /></span><em>Market</em></span>
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="chat" size={13} /></span><em>Chat</em></span>
-        <span class="yth-door"><span class="yth-door-circ"><AppIcon name="calendar" size={13} /></span><em>Days</em></span>
-      </div>
-
-      <div class="yth-card">
-        <p class="yth-when">Saturday morning</p>
-        <p class="yth-what">Seed starting with <span class="yth-ref">Pine Valley Grange</span></p>
-        <p class="yth-who">Ada is teaching &middot; Mom is going too</p>
-      </div>
-
-      <div class="yth-card yth-card--made">
-        <p class="yth-when">Your listing</p>
-        <p class="yth-what">Seed-paper cards &mdash; 12 left</p>
-        <p class="yth-earn">
-          <span class="yth-bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M13.5 3 6 13.5h4.8L10.5 21 18 10.5h-4.8L13.5 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-          18 Current earned &mdash; yours, in your own name
-        </p>
-      </div>
-
-      <div class="yth-hold">
-        <p class="yth-hold-line"><strong>Waiting on Melanie</strong> &mdash; Ada would like to buy four. Grown-ups say yes before anything changes hands.</p>
-        <span class="yth-hold-chip">Ask Mom &rarr;</span>
-      </div>
-
-      <div class="yth-card">
-        <p class="yth-when">Up next</p>
-        <p class="yth-what">Whittling with <span class="yth-ref">Grandpa Lou</span> &mdash; Tuesday after school</p>
-        <p class="yth-who">An elder teaching in person &middot; Tom takes her</p>
-      </div>
-
-      <p class="yth-safe">
-        Ruby can offer and earn. Buying, selling and meeting need a guardian&rsquo;s yes.
-        <em>No strangers, no counts to chase, and your grown-ups see everything here.</em>
-      </p>
-    </div>
-  </PhoneFrame>
+  <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, eleven, asks Claude to say yes to a buyer for her seed-paper cards. Claude explains that her mom Maria holds her account and says yes before anything changes hands, and that what Ruby earns lands in her own name." />
 
   <Fragment slot="capmap">
     Children arrive whole. The current economy spends years trading their joy and curiosity
@@ -110,59 +59,3 @@ const YOUTH_STOPS: Stop[] = [
   </Fragment>
 </ScenePair>
 
-<style>
-  .yth { padding: 10px 12px 12px; }
-  .yth-id { display: flex; align-items: center; gap: 9px; }
-  .yth-ava {
-    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-    background: #98BE4D; color: #fff; font-family: var(--font-display); font-size: 15px;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .yth-name { font-size: 13px; font-weight: 600; color: var(--ink); }
-  .yth-guard { font-size: 9.5px; color: var(--ink-muted); margin-top: 1px; }
-  .yth-ref { color: var(--peach-deep); font-weight: 600; }
-  .yth-doors { display: flex; gap: 4px; margin-top: 10px; }
-  .yth-door { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
-  .yth-door-circ {
-    width: 26px; height: 26px; border-radius: 50%;
-    border: 1px solid var(--bone-edge); background: var(--bone-warm); color: var(--ink-soft);
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .yth-door em {
-    font-style: normal; font-family: var(--font-mono); font-size: 5.5px;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);
-  }
-  .yth-card {
-    margin-top: 9px; background: var(--bone-warm); border: 1px solid var(--bone-edge);
-    border-radius: var(--r-md); padding: 8px 10px;
-  }
-  .yth-when {
-    font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.07em;
-    text-transform: uppercase; color: var(--ink-faint);
-  }
-  .yth-what { font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.3; }
-  .yth-who { font-size: 9.5px; color: var(--ink-muted); margin-top: 2px; }
-  .yth-card--made { border-color: #98BE4D; background: color-mix(in srgb, #98BE4D 10%, transparent); }
-  .yth-earn {
-    display: flex; align-items: center; gap: 4px; margin-top: 5px;
-    font-family: var(--font-display); font-size: 12px; color: var(--peach-deep);
-  }
-  .yth-bolt { display: inline-flex; }
-  .yth-bolt svg { width: 12px; height: 12px; }
-  .yth-hold {
-    margin-top: 8px; background: var(--bone-warm); border: 1px solid var(--peach);
-    border-radius: var(--r-md); padding: 8px 10px;
-  }
-  .yth-hold-line { font-size: 10px; line-height: 1.4; color: var(--ink-soft); }
-  .yth-hold-line strong { color: var(--ink); font-weight: 600; }
-  .yth-hold-chip {
-    display: inline-block; margin-top: 5px; font-size: 9px; font-weight: 600;
-    color: var(--peach-deep); border: 1px solid var(--peach); border-radius: var(--r-full);
-    padding: 2px 8px;
-  }
-  .yth-safe {
-    margin-top: 10px; font-size: 9px; line-height: 1.5; color: var(--ink-muted);
-    border-top: 1px solid var(--bone-edge-soft); padding-top: 7px;
-  }
-  .yth-safe em { display: block; font-style: italic; color: var(--ink-faint); margin-top: 2px; }
-</style>
