@@ -27,7 +27,7 @@ const { initial = 'G', active = 'home', mark = true, w = 300 } = Astro.props;
 // app's own label, so it never wraps.
 const NAV: { key: Props['active']; label: string }[] = [
   { key: 'home', label: 'Lichen' }, { key: 'concierge', label: 'Concierge' },
-  { key: 'chat', label: 'Chat' }, { key: 'calendar', label: 'Calendar' },
+  { key: 'chat', label: 'Inbox' }, { key: 'calendar', label: 'Calendar' },
   { key: 'drive', label: 'Drive' }, { key: 'maps', label: 'Maps' },
   { key: 'currentcy', label: 'Current‑cy' },
 ];
@@ -42,7 +42,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <svg class="pf-batt" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="12" height="8" rx="1.8" fill="currentColor"/><path d="M22.8 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor" opacity="0.4"/></svg>
     </span>
   </div>
-  <div class="pf-top" aria-hidden="true">
+  <div class={'pf-top' + (mark ? ' pf-top--mark' : '')} aria-hidden="true">
     <span class="pf-circ"><AppIcon name="menu" size={15} /></span>
     <span class="pf-circ"><AppIcon name="chevron-left" size={15} /></span>
     {mark && <span class="pf-circ pf-mark"><slot name="center">
@@ -61,7 +61,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <span class={'pf-nav-item' + (n.key === active ? ' is-active' : '')}>
         {n.key === 'home' && <AppIcon name="home" size={17} />}
         {n.key === 'concierge' && <AppIcon name="concierge" size={17} />}
-        {n.key === 'chat' && <AppIcon name="chat" size={17} />}
+        {n.key === 'chat' && <AppIcon name="inbox" size={17} />}
         {n.key === 'calendar' && <AppIcon name="calendar" size={17} />}
         {n.key === 'drive' && <AppIcon name="drive" size={17} />}
         {n.key === 'maps' && <AppIcon name="maps" size={17} />}
@@ -121,8 +121,11 @@ const NAV: { key: Props['active']; label: string }[] = [
   .pf-candle svg { width: 9px; height: 14px; }
   /* The section mark is the big centred disc in the real top bar. It stays
      quiet — the bottom nav is what shows you which section you're in. */
+  /* The mark sits as low as a profile photo, like the app's phone top bar
+     (founder 2026-12-01): the app's 56px icon-to-mark gap, scaled to the
+     frame. The bar grows with it ONLY when a mark is drawn (.pf-top--mark). */
   .pf-mark {
-    position: absolute; left: 50%; top: 6px; transform: translateX(-50%);
+    position: absolute; left: 50%; top: 50px; transform: translateX(-50%);
     width: 50px; height: 50px;
   }
   .pf-mark :global(svg) { width: 26px; height: 26px; }
@@ -171,5 +174,7 @@ const NAV: { key: Props['active']; label: string }[] = [
   .pf--narrow .pf-circ { width: 24px; height: 24px; }
   .pf--narrow .pf-avatar { width: 24px; height: 24px; font-size: 9px; }
   .pf--narrow .pf-top { height: 52px; }
-  .pf--narrow .pf-mark { width: 42px; height: 42px; }
+  .pf--narrow .pf-mark { width: 42px; height: 42px; top: 42px; }
+  .pf-top--mark { height: 110px; }
+  .pf--narrow .pf-top--mark { height: 92px; }
 </style>
