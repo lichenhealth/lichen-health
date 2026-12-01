@@ -13,8 +13,9 @@
 //
 // Slots: `image` (an <img>, optional), `map` (the SVG), `phone` (a
 // PhoneFrame), `capmap`, `capphone`.
-export interface Props { eyebrow?: string }
-const { eyebrow } = Astro.props;
+export interface Props { eyebrow?: string; note?: boolean }
+const { eyebrow, note = false } = Astro.props;
+const hasCapmap = Astro.slots.has('capmap');
 const hasImage = Astro.slots.has('image');
 ---
 <div class="sp">
@@ -22,10 +23,10 @@ const hasImage = Astro.slots.has('image');
     {hasImage && <div class="sp-image"><slot name="image" /></div>}
     <div class="sp-mapcard">
       {eyebrow && <p class="sp-eyebrow">{eyebrow}</p>}
-      {eyebrow && <p class="sp-note">Imagined journeys: inspired by real members.</p>}
+      {eyebrow && note && <p class="sp-note">Imagined journeys: inspired by real members.</p>}
       <slot name="map" />
     </div>
-    <p class="sp-cap"><slot name="capmap" /></p>
+    {hasCapmap && <p class="sp-cap"><slot name="capmap" /></p>}
   </div>
   <div class="sp-col">
     <slot name="phone" />
