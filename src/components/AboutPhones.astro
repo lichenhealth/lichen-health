@@ -18,14 +18,16 @@ import AppIcon from './AppIcon.astro';
 ---
 <div class="ph-pair">
   <div class="ph-col">
-  <PhoneShot src="/screens/about-brain.jpg" alt="A conversation with Claude, the Lichen assistant: it reports that Rosa accepted a trade and that a gift matches what the member was looking for, then puts Thursday with Rosa on their calendar." />
+  <PhoneShot src="/screens/about-brain.jpg" alt="A conversation with Claude, the Lichen assistant: Rosa accepted a trade, and a gift of canning jars from Hank Doyle matches what the member wanted; Claude asks Hank to bring them to the Grange potluck, and reports he will, with nothing on his profile to trade back right now." />
   <p class="ph-colcap">The assistant helps you live most fully, organizing your needs digitally so you can spend your time more organically.</p>
   </div>
 
   <div class="ph-col">
-  <PhoneFrame initial="M" active="home" mark={false}>
+  <PhoneFrame initial="M" active="home">
+    {/* The group's photo is the frozen header (founder 2026-12-01): it rides
+        the top bar's mark slot, and the course scrolls up under it. */}
+    <img slot="center" class="ph-mark-img" src="/img/2026/01/natural-medicine-avatar.jpg" alt="" loading="lazy" />
     <div class="ph-space">
-      <img class="ph-space-ava" src="/img/2026/01/natural-medicine-avatar.jpg" alt="" loading="lazy" />
       <p class="ph-space-name">Principles of Curanderismo</p>
       <p class="ph-space-kind">Group <AppIcon name="groups" size={15} /></p>
     </div>
@@ -69,19 +71,23 @@ import AppIcon from './AppIcon.astro';
       </span>
     </div>
     <div class="ph-body">
-      <div class="ph-video" role="img" aria-label="A course video player, paused on the Weekend 2 recording — hands grinding herbs in a mortar.">
+      <div class="ph-video" role="img" aria-label="A course video player, paused on the Weekend 3 recording — hands grinding herbs in a mortar.">
         <img class="ph-video-still" src="/img/2026/01/natural-medicine-still.jpg" alt="" loading="lazy" />
         <span class="ph-play" aria-hidden="true">▶</span>
         <span class="ph-dur">1:48:22</span>
       </div>
-      <p class="ph-lesson">Principles of Curanderismo · Weekend 2</p>
+      <p class="ph-lesson">Principles of Curanderismo · Weekend 3</p>
       <div class="ph-protect">
         <p class="ph-protect-line"><strong>Downloads, recordings &amp; AI</strong> — disabled <span class="ph-protect-chev">&#8964;</span></p>
         <p class="ph-protect-sub">My plant allies asked that this teaching stay in the room. Sit with it live, or here — but it doesn&rsquo;t travel, and no machine reads it.</p>
       </div>
       <div class="ph-rows">
         <p class="ph-row"><span class="ph-row-done">✓</span> Weekend 1 — opening the four directions</p>
-        <p class="ph-row ph-row--now"><span class="ph-row-play">●</span> Weekend 2 — full recording</p>
+        <p class="ph-row"><span class="ph-row-done">✓</span> Weekend 2 — plant allies of the high desert</p>
+        <p class="ph-row ph-row--now"><span class="ph-row-play">●</span> Weekend 3 — full recording</p>
+        <p class="ph-row"><span class="ph-row-todo">○</span> Weekend 4 — limpias and the egg cleansing</p>
+        <p class="ph-row"><span class="ph-row-todo">○</span> Weekend 5 — sacred smoke</p>
+        <p class="ph-row"><span class="ph-row-todo">○</span> Weekend 6 — closing ceremony</p>
       </div>
     </div>
   </PhoneFrame>
@@ -90,6 +96,8 @@ import AppIcon from './AppIcon.astro';
 </div>
 
 <style>
+  .ph-mark-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .ph-row-todo { color: var(--ink-faint); }
   .ph-pair {
     display: flex; justify-content: center; gap: var(--s-6);
     margin-top: var(--s-8); flex-wrap: wrap;
@@ -147,7 +155,7 @@ import AppIcon from './AppIcon.astro';
     font-style: normal; font-family: var(--font-mono); font-size: 5.5px;
     letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted);
   }
-  .ph-door--on .ph-door-circ { background: var(--peach); border-color: var(--peach); color: var(--bone-warm); }
+  .ph-door--on .ph-door-circ { background: var(--peach-tint, #FBEADB); border-color: var(--peach); color: var(--peach-deep); }
   .ph-door--on em { color: var(--peach-deep); }
   .ph-door--aioff .ph-door-circ { color: var(--ink-faint); position: relative; }
   .ph-door-slash {
