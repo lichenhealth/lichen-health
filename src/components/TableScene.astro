@@ -13,33 +13,30 @@ interface Stop {
   lx: number; ly: number; anchor: 'start' | 'end' | 'middle';
 }
 const TABLE_STOPS: Stop[] = [
-  { emoji: '🌳', x: 44, y: 44, name: 'the tree', sub: '50 years of growing', lx: 66, ly: 46, anchor: 'start' },
-  { emoji: '🪚', x: 200, y: 58, name: 'the artisan', sub: '7 hours of craft', lx: 222, ly: 54, anchor: 'start' },
-  { emoji: '🥕', x: 120, y: 128, name: 'the farm', sub: 'clean food loaded', lx: 98, ly: 124, anchor: 'end' },
-  { emoji: '🏠', x: 240, y: 150, name: 'a neighbor', sub: 'pays for produce', lx: 262, ly: 134, anchor: 'start' },
-  { emoji: '🏠', x: 120, y: 210, name: 'another neighbor', sub: 'covered by the commons', sub2: 'plants trees in return', sub2color: PLANTS, lx: 98, ly: 214, anchor: 'end' },
-  { emoji: '🏡', x: 284, y: 258, name: 'the family’s kitchen', sub: 'the table, earned by the drive', lx: 272, ly: 288, anchor: 'middle' },
+  { emoji: '🌲', x: 44, y: 40, name: 'the tree', sub: '50 years of growing', sub2: 'killed by beetles', sub2color: PLANTS, lx: 66, ly: 38, anchor: 'start' },
+  { emoji: '🪓', x: 210, y: 52, name: 'the volunteer', sub: 'fire mitigation', sub2: 'less wildfire fuel', sub2color: PLANTS, lx: 232, ly: 48, anchor: 'start' },
+  { emoji: '🚚', x: 110, y: 110, name: 'the trucker', sub: 'weekend volunteer', lx: 88, ly: 106, anchor: 'end' },
+  { emoji: '🪚', x: 250, y: 132, name: 'the artisan', sub: 'no wood wasted', lx: 268, ly: 128, anchor: 'start' },
+  { emoji: '🥕', x: 110, y: 182, name: 'the farm', sub: 'trades produce', sub2: '& honey for the table', lx: 88, ly: 178, anchor: 'end' },
+  { emoji: '🏠', x: 250, y: 210, name: 'a neighbor', sub: 'buys produce', sub2: 'grown close by', sub2color: PLANTS, lx: 268, ly: 206, anchor: 'start' },
+  { emoji: '🏡', x: 150, y: 270, name: 'a family', sub: 'fresh food, donated', sub2: 'on the trucker’s route', lx: 128, ly: 266, anchor: 'end' },
 ];
 ---
 <ScenePair eyebrow="The table's journey">
   <svg slot="map" viewBox="-20 -20 364 334" role="img"
-    aria-label="A map route: from the tree that grew the wood, to the artisan who crafted the table, to the farm where clean food is loaded in, to one neighbor who pays for produce and another covered by the commons, ending at the family’s kitchen — the table earned by the drive.">
-    <path d="M-10,104 q45,-14 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.55" />
-    <path d="M-10,168 q45,12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.45" />
-    <path d="M-10,268 q45,-8 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
-    <path d="M44,44 C90,14 152,32 200,58 C232,78 160,96 120,128 C90,152 190,142 240,150 C288,178 170,180 120,210 C96,226 180,232 232,246"
+    aria-label="A map route: a beetle-killed tree cleared by a fire-mitigation volunteer, carried by a weekend volunteer trucker to the artisan, whose table goes to a farm in trade for produce and honey. A neighbor buys the farm’s produce, and a family receives donated fresh food along the trucker’s route.">
+    <path d="M-10,96 q45,-14 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.55" />
+    <path d="M-10,160 q45,12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.45" />
+    <path d="M-10,244 q45,-8 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
+    <path d="M44,40 C100,-8 180,0 210,52 C244,72 150,86 110,110 C78,130 200,112 250,132 C290,154 150,156 110,182 C78,204 200,190 250,210 C292,232 190,252 150,270"
       fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
-    <g transform="translate(248,251) scale(-1,1)"><text x="0" y="0" font-size="13" text-anchor="middle">🚚</text></g>
-    <path d="M110,198 C50,184 10,160 10,112 C10,72 18,52 38,46"
-      fill="none" stroke={PLANTS} stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.85" />
-    <text x="60" y="158" font-size="11" text-anchor="middle">🌱</text>
     {TABLE_STOPS.map((s) => (
       <g>
         <circle cx={s.x} cy={s.y} r="16" fill="var(--bone-warm)" stroke="var(--bone-edge)" stroke-width="1.2" />
         <text x={s.x} y={s.y + 5} font-size="14" text-anchor="middle">{s.emoji}</text>
         <text x={s.lx} y={s.ly} font-size="10.5" font-weight="600" fill="var(--ink)" text-anchor={s.anchor}>{s.name}</text>
         <text x={s.lx} y={s.ly + 12} font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor={s.anchor}>{s.sub}</text>
-        {s.sub2 && <text x={s.lx} y={s.ly + 24} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub2}</text>}
+        {s.sub2 && <text x={s.lx} y={s.ly + 24} font-size="9" font-style="italic" fill={s.sub2color || 'var(--ink-soft)'} text-anchor={s.anchor}>{s.sub2}</text>}
       </g>
     ))}
   </svg>
@@ -47,15 +44,19 @@ const TABLE_STOPS: Stop[] = [
   <PhoneShot slot="phone" src="/screens/about-oak-table.jpg" alt="Pine Valley Grange’s Marketplace on Lichen: the gift, trade, rent and sale lenses above Marco Ruiz’s hand-built white oak table, offered as a gift and “Trusted by Rosa Vega — someone you trust.”" />
 
   <Fragment slot="capmap">
-    In the current economy the table goes to whoever browses at the right moment and pays.
-    Here, the web of need and contribution is matched to minimize waste and maximize
-    quality of life — for every living being on the route.
+    In the current economy, dead trees become wildfire fuel, food travels thousands of miles,
+    and a table goes to whoever can pay. Here, the web of need and contribution is mapped so
+    nothing is wasted — for every living being on the route.
   </Fragment>
   <Fragment slot="capphone">
-    A family who can&rsquo;t afford the table earns it by driving the neighborhood&rsquo;s
-    food. One neighbor pays for their produce; the commons carries the other. Lichen
-    remembers the tree&rsquo;s fifty years, the artisan&rsquo;s hours and the family&rsquo;s
-    miles — and the story returns to each of them.
+    A volunteer clearing beetle-killed trees for fire mitigation saves the wood, and a trucker
+    who drives all week gives his weekends, with his company&rsquo;s blessing and truck, to local
+    deliveries. The artisan turns dead wood into a table, and Lichen matches it to a farm&rsquo;s
+    wish list, down to the measurements. The farm can&rsquo;t pay for the table, so it trades a
+    season of organic produce and local honey instead. Neighbors who can afford the food pay for
+    it, and a family whose Concierge care plan calls for fresh food receives the farm&rsquo;s
+    surplus, dropped off along the trucker&rsquo;s route. Lichen maps every contribution, so the
+    volunteer hours, the miles and the harvest all count.
   </Fragment>
 </ScenePair>
 
