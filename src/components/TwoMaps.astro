@@ -101,7 +101,7 @@ const dotStyle = (d: { size: number; bg?: string; dashed?: boolean; hollow?: boo
 </div>
 
 <style>
-  .tm { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 0 6px; align-items: stretch; width: 100%; }
+  .tm { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 0 6px; align-items: stretch; width: 100%; }
   .tm-title { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; line-height: 1.4; }
   .tm-panel { flex: 1; background: var(--bone-warm); border: 1px solid var(--bone-edge); border-bottom: 0; border-radius: 14px 14px 0 0; padding: 10px 12px; display: flex; flex-direction: column; }
   .tm-col { display: flex; flex-direction: column; }
@@ -114,7 +114,7 @@ const dotStyle = (d: { size: number; bg?: string; dashed?: boolean; hollow?: boo
   .tm-gapcol { display: flex; align-items: center; justify-content: center; padding-top: 22px; }
   .tm-gaplbl { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--peach-deep, var(--peach)); }
   .tm-rows { grid-column: 1 / -1; display: flex; flex-direction: column; }
-  .tm-xrow { display: grid; grid-template-columns: 1fr 28px 1fr; column-gap: 6px; min-height: 64px; align-items: stretch; }
+  .tm-xrow { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); column-gap: 6px; min-height: 64px; align-items: stretch; }
   .tm-xleft, .tm-xright { display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--bone-warm); border-left: 1px solid var(--bone-edge); border-right: 1px solid var(--bone-edge); }
   .tm-xleft { justify-content: flex-end; }
   .tm-xrow:last-child .tm-xleft, .tm-xrow:last-child .tm-xright { border-bottom: 1px solid var(--bone-edge); border-radius: 0 0 14px 14px; padding-bottom: 8px; }
@@ -126,4 +126,16 @@ const dotStyle = (d: { size: number; bg?: string; dashed?: boolean; hollow?: boo
   .tm-dot { border-radius: 999px; flex-shrink: 0; display: inline-flex; opacity: 0.88; }
   .tm-dot.is-dashed { border: 1.5px dashed var(--ink-faint); background: transparent !important; opacity: 1; }
   .tm-dot.is-hollow { border: 1.5px solid var(--ink-faint); background: transparent !important; opacity: 1; }
+  .tm-xlbl, .tm-xnote { overflow-wrap: break-word; hyphens: auto; }
+  /* Small phones (2026-12-01): the 1fr columns used to refuse to shrink below
+     their content, pushing the right panel ~20px past a 360px screen. */
+  @media (max-width: 440px) {
+    .tm, .tm-xrow { column-gap: 4px; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); }
+    .tm-xleft, .tm-xright { padding: 0 8px; gap: 5px; }
+    .tm-slot { width: 36px; }
+    .tm-dot { zoom: 0.66; }  /* every dot shrinks alike — size is the meaning */
+    .tm-xlbl { font-size: 12px; }
+    .tm-xnote { font-size: 11px; }
+    .tm-panel { padding: 10px 8px; }
+  }
 </style>
