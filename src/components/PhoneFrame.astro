@@ -18,8 +18,12 @@ export interface Props {
   /** Frame width in px. 300 is the standalone size; the five ways-in
    *  mockups run narrower so the section doesn't scroll forever. */
   w?: number;
+  /** Content has slid under the top bar — draw its hairline + shadow. */
+  scrolled?: boolean;
+  /** A photo for the signed-in member's chip (falls back to the initial). */
+  avatarSrc?: string;
 }
-const { initial = 'G', active = 'home', mark = true, w = 300 } = Astro.props;
+const { initial = 'G', active = 'home', mark = true, w = 300, scrolled = false, avatarSrc } = Astro.props;
 // The REAL mobile nav as of 2026-10 (BottomNav.tsx in the app, founder
 // 2026-09-13: the wallet is a nav door; Saved grew into Drive; Profile
 // lives in the hamburger): Lichen · Concierge · Chat · Calendar · Drive ·
@@ -32,7 +36,7 @@ const NAV: { key: Props['active']; label: string }[] = [
   { key: 'currentcy', label: 'Current‑cy' },
 ];
 ---
-<div class={'pf' + (w < 260 ? ' pf--narrow' : '')} style={`width:${w}px`}>
+<div class={'pf' + (w < 260 ? ' pf--narrow' : '') + (scrolled ? ' pf--scrolled' : '')} style={`width:${w}px`}>
   <div class="pf-status" aria-hidden="true">
     <span class="pf-time">9:41</span>
     <span class="pf-notch"></span>
@@ -49,7 +53,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <AppIcon name="concierge" size={26} />
     </slot></span>}
     <span class="pf-gap"></span>
-    <span class="pf-avatar">{initial}</span>
+    {avatarSrc ? <img class="pf-avatar pf-avatar--img" src={avatarSrc} alt="" loading="lazy" /> : <span class="pf-avatar">{initial}</span>}
     <span class="pf-circ pf-candle">
       <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M5 0.6C4.1 2 3.5 2.9 3.5 3.9a1.5 1.5 0 1 0 3 0C6.5 2.9 5.9 2 5 0.6z" fill="#E8A268"/><rect x="3.1" y="6.5" width="3.8" height="8.8" rx="1" fill="none" stroke="currentColor" stroke-width="0.9"/></svg>
     </span>
@@ -105,8 +109,6 @@ const NAV: { key: Props['active']; label: string }[] = [
      overhanging below them, real air before the content. */
   .pf-top {
     position: relative; z-index: 1;
-    border-bottom: 0.5px solid var(--bone-edge);
-    box-shadow: 0 5px 9px -7px rgba(18, 24, 28, 0.22);
     display: flex; align-items: flex-start; gap: 5px;
     padding: 8px 10px 0; height: 60px; flex-shrink: 0;
   }
@@ -141,6 +143,7 @@ const NAV: { key: Props['active']; label: string }[] = [
     background: #A78BBA; color: #fff; font-size: 11px; font-weight: 600;
     display: inline-flex; align-items: center; justify-content: center;
   }
+  .pf-avatar--img { object-fit: cover; border: 1px solid var(--bone-edge); }
   .pf-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
   .pf-nav {
     display: flex; justify-content: space-between; align-items: center;
@@ -178,5 +181,8 @@ const NAV: { key: Props['active']; label: string }[] = [
   .pf--narrow .pf-top { height: 52px; }
   .pf--narrow .pf-mark { width: 42px; height: 42px; top: 42px; }
   .pf-top--mark { height: 110px; }
+  /* The edge you scroll under shows only once content HAS scrolled (founder
+     2026-12-01) — a mock opts in with scrolled. */
+  .pf--scrolled .pf-top { border-bottom: 0.5px solid var(--bone-edge); box-shadow: 0 5px 9px -7px rgba(18, 24, 28, 0.22); }
   .pf--narrow .pf-top--mark { height: 92px; }
 </style>

@@ -26,6 +26,7 @@ const { src, alt, w = 300, tag = 'Live on Lichen · example members' } = Astro.p
     </span>
   </div>
   <img class="pshot-img" src={src} alt={alt} loading="lazy" decoding="async" />
+  <div class="pshot-home" aria-hidden="true"><span></span></div>
 </div>
 <figcaption class="pshot-tag"><span class="pshot-dot" aria-hidden="true"></span>{tag}</figcaption>
 </figure>
@@ -63,6 +64,12 @@ const { src, alt, w = 300, tag = 'Live on Lichen · example members' } = Astro.p
   .pshot-wifi { width: 11px; height: 8.5px; }
   .pshot-batt { width: 17px; height: 8.5px; }
   .pshot-img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; display: block; }
+  /* The home-indicator strip under the app's own bottom nav, as on a real
+     phone (founder 2026-12-01: the nav read cut off at the frame's edge).
+     Captures are 390×796 so status + screen + strip keep 390:844. */
+  .pshot-home { height: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--bone); }
+  .pshot-home span { width: 86px; height: 3.5px; border-radius: 2px; background: #1a1a1a; opacity: 0.85; }
+  .pshot--narrow .pshot-home { height: 10px; }
   .pshot--narrow { border-width: 3px; border-radius: 15px; }
   .pshot--narrow .pshot-status { height: 18px; }
   .pshot--narrow .pshot-notch { width: 62px; height: 11px; }
