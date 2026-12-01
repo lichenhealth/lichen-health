@@ -18,6 +18,7 @@ import WeaveIn from './WeaveIn.astro';
 import EconomyJourneys from './EconomyJourneys.astro';
 import TableScene from './TableScene.astro';
 import EcosystemStack from './EcosystemStack.astro';
+import { galynPhoto } from '../data/images';
 export interface Props {
   partner?: string;
   variant?: 'about' | 'pitch';
@@ -47,6 +48,23 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
     {!isAbout && partner && <p class="wfor">A conversation with {partner}</p>}
   </div>
 </section>
+
+{/* THE FOUNDER, FIRST (founder 2026-11-30: "add this to the top of
+    lichen.health/about so it ties me in as the founder before going into
+    details") — the homepage's welcome block, without its Our Story button
+    (that route lands back here). */}
+{isAbout && (
+  <section class="fsection wfounder">
+    <div class="container wfounder-grid">
+      <div class="wfounder-pic"><img src={galynPhoto} alt="Galyn Burke, Lichen's founder" /></div>
+      <div class="wfounder-copy">
+        <span class="eyebrow">Our founder</span>
+        <h2 class="display">Where Ancient Wisdom Meets Modern Medicine</h2>
+        <p>Galyn is a tech professional turned trauma therapist. After years of watching people heal themselves with proper resourcing and support, she felt called to found a social network that weaves earth wisdom with modern science and technology to bring community-based, earth-based, holistic functional medicine to all.</p>
+      </div>
+    </div>
+  </section>
+)}
 
 {/* THE DECK BRIEF, RESTORED (founder 2026-08-08: "make it exactly what I
     asked for, the exact document brief content, until the partnership piece,
@@ -396,6 +414,11 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
 <style>
   /* Desktop wants the copy to SPREAD (founder 2026-08-04): one consistent
      wide container for every section — no narrow column, no early wraps. */
+  .wfounder-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+  .wfounder-pic img { width: 100%; height: auto; display: block; }
+  .wfounder-copy h2 { font-size: clamp(28px,3.4vw,44px); line-height: 1.08; margin: 14px 0 22px; }
+  .wfounder-copy p { font-size: 18px; color: var(--ink-soft); line-height: 1.65; font-weight: 300; max-width: 52ch; }
+  @media (max-width: 860px) { .wfounder-grid { grid-template-columns: 1fr; gap: 32px; } }
   .whero { padding: var(--s-10) 0 var(--s-8); background: var(--bone-warm); border-bottom: 1px solid var(--bone-edge); }
   .whero-inner { display: flex; flex-direction: column; gap: var(--s-4); }
   .wlede { font-size: clamp(19px, 2.2vw, 24px); line-height: var(--lh-snug); color: var(--ink-soft); font-weight: 300; }
