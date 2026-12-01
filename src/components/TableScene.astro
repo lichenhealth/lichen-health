@@ -9,26 +9,27 @@ import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
 interface Stop {
   emoji: string; x: number; y: number;
-  name: string; sub: string; sub2?: string; sub2color?: string;
+  name: string; sub: string; sub2?: string; sub2color?: string; sub3?: string; sub3color?: string;
   lx: number; ly: number; anchor: 'start' | 'end' | 'middle';
 }
 const TABLE_STOPS: Stop[] = [
   { emoji: '🌲', x: 44, y: 40, name: 'the tree', sub: '50 years of growing', sub2: 'killed by beetles', sub2color: PLANTS, lx: 66, ly: 38, anchor: 'start' },
   { emoji: '🪓', x: 210, y: 52, name: 'the volunteer', sub: 'fire mitigation', sub2: 'less wildfire fuel', sub2color: PLANTS, lx: 232, ly: 48, anchor: 'start' },
-  { emoji: '🚚', x: 110, y: 110, name: 'the trucker', sub: 'weekend volunteer', lx: 88, ly: 106, anchor: 'end' },
-  { emoji: '🪚', x: 250, y: 132, name: 'the artisan', sub: 'no wood wasted', lx: 268, ly: 128, anchor: 'start' },
+  { emoji: '🚚', x: 110, y: 110, name: 'the trucker', sub: 'weekend volunteer', sub2: 'pioneering local routes', sub2color: PLANTS, lx: 88, ly: 106, anchor: 'end' },
+  { emoji: '🪚', x: 236, y: 132, name: 'the artisan', sub: 'sustainably crafts', sub2: 'reclaimed furniture', sub2color: PLANTS, lx: 254, ly: 128, anchor: 'start' },
   { emoji: '🥕', x: 110, y: 182, name: 'the farm', sub: 'trades produce', sub2: '& honey for the table', lx: 88, ly: 178, anchor: 'end' },
-  { emoji: '🏠', x: 250, y: 210, name: 'a neighbor', sub: 'buys produce', sub2: 'grown close by', sub2color: PLANTS, lx: 268, ly: 206, anchor: 'start' },
-  { emoji: '🏡', x: 150, y: 270, name: 'a family', sub: 'fresh food, donated', sub2: 'on the trucker’s route', lx: 128, ly: 266, anchor: 'end' },
+  { emoji: '🏠', x: 236, y: 210, name: 'a neighbor', sub: 'buys produce', sub2: 'grown close by', sub2color: PLANTS, lx: 254, ly: 206, anchor: 'start' },
+  { emoji: '🏡', x: 150, y: 270, name: 'a family', sub: 'fresh food, donated', sub2: 'on the trucker’s route', sub3: 'Concierge: food is medicine', sub3color: PLANTS, lx: 128, ly: 262, anchor: 'end' },
+  { emoji: '💛', x: 196, y: 336, name: 'a donor', sub: 'funds the family’s food', sub2: '& replants native trees', sub2color: PLANTS, sub3: 'after the beetle kill', sub3color: PLANTS, lx: 214, ly: 332, anchor: 'start' },
 ];
 ---
 <ScenePair eyebrow="The table's journey">
-  <svg slot="map" viewBox="-20 -20 364 334" role="img"
+  <svg slot="map" viewBox="-20 -20 364 402" role="img"
     aria-label="A map route: a beetle-killed tree cleared by a fire-mitigation volunteer, carried by a weekend volunteer trucker to the artisan, whose table goes to a farm in trade for produce and honey. A neighbor buys the farm’s produce, and a family receives donated fresh food along the trucker’s route.">
     <path d="M-10,96 q45,-14 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.55" />
     <path d="M-10,160 q45,12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.45" />
     <path d="M-10,244 q45,-8 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
-    <path d="M44,40 C100,-8 180,0 210,52 C244,72 150,86 110,110 C78,130 200,112 250,132 C290,154 150,156 110,182 C78,204 200,190 250,210 C292,232 190,252 150,270"
+    <path d="M44,40 C100,-8 180,0 210,52 C244,72 150,86 110,110 C78,130 190,112 236,132 C276,154 150,156 110,182 C78,204 190,190 236,210 C278,232 190,252 150,270 C110,300 170,312 196,336"
       fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
     {TABLE_STOPS.map((s) => (
       <g>
@@ -37,6 +38,7 @@ const TABLE_STOPS: Stop[] = [
         <text x={s.lx} y={s.ly} font-size="10.5" font-weight="600" fill="var(--ink)" text-anchor={s.anchor}>{s.name}</text>
         <text x={s.lx} y={s.ly + 12} font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor={s.anchor}>{s.sub}</text>
         {s.sub2 && <text x={s.lx} y={s.ly + 24} font-size="9" font-style="italic" fill={s.sub2color || 'var(--ink-soft)'} text-anchor={s.anchor}>{s.sub2}</text>}
+        {s.sub3 && <text x={s.lx} y={s.ly + 36} font-size="9" font-style="italic" fill={s.sub3color || 'var(--ink-soft)'} text-anchor={s.anchor}>{s.sub3}</text>}
       </g>
     ))}
   </svg>
@@ -55,7 +57,9 @@ const TABLE_STOPS: Stop[] = [
     wish list, down to the measurements. The farm can&rsquo;t pay for the table, so it trades a
     season of organic produce and local honey instead. Neighbors who can afford the food pay for
     it, and a family whose Concierge care plan calls for fresh food receives the farm&rsquo;s
-    surplus, dropped off along the trucker&rsquo;s route. Lichen maps every contribution, so the
+    surplus, dropped off along the trucker&rsquo;s route. A local donor makes that food
+    possible and pays to replant native trees where the beetles struck, caring for neighbors and
+    the forest at once. Lichen maps every contribution, so the
     volunteer hours, the miles and the harvest all count.
   </Fragment>
 </ScenePair>
