@@ -263,38 +263,13 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
 
   <section class="fsection wsection wsection--alt">
     <div class="container">
-      <h2 class="display h-2">It takes real people, choosing to build the new</h2>
-      <p class="wbody">Lichen’s business model and technology are architected in service of a healthier society, but they only come alive when enough of us choose to put our energy into building it. That looks like three things:</p>
-      <div class="ppl">
-        <div class="ppl-box">
-          <h3 class="ppl-h">Investing in a better future</h3>
-          <p>Subscriptions fund the business and technology infrastructure a healthier society runs on.</p>
-        </div>
-        <div class="ppl-box">
-          <h3 class="ppl-h">Bringing a better world to life</h3>
-          <p>Move your calendar, events, goods, services and social network onto the platform, and join a new vision of community, commerce and healthcare that transforms how we heal, grow and collaborate with all that is.</p>
-        </div>
-      </div>
-      <p class="ppl-cta"><a href="/signup" class="wlink">Ask to join the platform →</a></p>
-      <!-- Philanthropy is the foundation the other two stand on (founder
-           2026-08-10) — same wide-strata language EcosystemStack uses for
-           Platform/Economy beneath Community/Care. -->
-      <div class="ppl-box ppl-box--base">
-        <h3 class="ppl-h">Scaling a whole-earth renaissance</h3>
-        <p>Donations and seed gifts accelerate the platform’s buildout and reach, growing the mycelium&rsquo;s capacity to restore balance, health and harmony.</p>
-      </div>
-      <p class="ppl-cta"><a href="/donate" class="wlink">Donate →</a></p>
-    </div>
-  </section>
-
-  <section class="fsection wsection">
-    <div class="container">
       <h2 class="display h-2">Five ways to weave in</h2>
-      <p class="wbody">The web holds one person and a whole valley on the same terms. Whether you are arriving as yourself, with a crew you already run, a community you belong to, the organization you built or the land you steward, there is a way in that fits, and each one strengthens the others.</p>
+      <p class="wbody">The web holds one person and a whole valley on the same terms. Whether you arrive as yourself, with a crew you already run, a community you belong to, the organization you built or the land you steward, there is a way in that fits, and each one strengthens the others.</p>
       <WeaveIn />
     </div>
   </section>
 
+  {/* FAQ hidden for now (founder 2026-12-02: not enough questions yet). Restore by un-commenting.
   <section class="fsection wsection wsection--alt">
     <div class="container">
       <h2 class="display h-2">Questions, answered</h2>
@@ -312,19 +287,42 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
     </div>
   </section>
 
+  */}
   <section class="fsection wsection wstorm" id="weave-with-us">
     <div class="container">
       <p class="wcallout">We&rsquo;re not building a utopia. We&rsquo;re building an ecosystem — where separation is the curriculum, and reconnection is the medicine.</p>
       <span class="eyebrow">Come build it with us</span>
-      <h2 class="display h-2">Weave with us</h2>
-      <p class="wbody">Every thread in the web is essential to its strength and flexibility. If you’re an individual, the door is <a href="/signup" class="wlink">an invitation</a>: founding members help shape the platform as we build it. If you’re an organization, community, group or place, such as a venue, a practice, a piece of land or a body of work, tell us who you are and what you’d like to weave in, and a real person will write back to begin the conversation.</p>
+      <h2 class="display h-2">It takes real people, choosing to build the new</h2>
+      <p class="wbody">Lichen&rsquo;s business model and technology are architected in service of a healthier society, but they only come alive when enough of us put our energy into building it. There are three ways to begin.</p>
+      <div class="wdoors">
+        <div class="wdoor">
+          <p class="wdoor-n">Join</p>
+          <h3 class="wdoor-h">Bring your life onto Lichen</h3>
+          <p>Move your calendar, events, goods, services and relationships onto a platform built for your health. Member subscriptions fund the infrastructure a healthier society runs on, and membership is free while we&rsquo;re in alpha.</p>
+          <a href="/signup" class="btn btn-primary btn-up">Request an invitation</a>
+        </div>
+        <div class="wdoor">
+          <p class="wdoor-n">Give</p>
+          <h3 class="wdoor-h">Join the Founders Circle</h3>
+          <p>The Founders Circle is our donor community: the people whose gifts fund the buildout and widen its reach. Give once or pledge toward the build, and help shape where Lichen grows next.</p>
+          <a href="/founders-circle" class="btn btn-primary btn-up">Join the Founders Circle</a>
+          <a href="/donate" class="wlink">Or make a one-time donation →</a>
+        </div>
+        <div class="wdoor">
+          <p class="wdoor-n">Weave in</p>
+          <h3 class="wdoor-h">Bring what you steward</h3>
+          <p>A group, a community, a practice, a piece of land. Tell us who you are and what you&rsquo;d like to weave in, and a real person will write back to begin the conversation.</p>
+          <a href="#winquiry" class="btn btn-primary btn-up">Start the conversation</a>
+        </div>
+      </div>
       <form class="winquiry" id="winquiry">
+        <p class="winquiry-h">Tell us what you&rsquo;d weave in</p>
         <div class="winquiry-row">
           <input type="text" name="name" placeholder="Your name" required />
           <input type="email" name="email" placeholder="Your email" required />
         </div>
         <textarea name="message" rows="4" placeholder="Who are you, and what would weaving in look like?" required></textarea>
-        <button type="submit" class="btn btn-primary btn-up">Start the conversation</button>
+        <button type="submit" class="btn btn-primary btn-up">Send</button>
         <p class="winquiry-status" id="winquiry-status" role="status"></p>
       </form>
     </div>
@@ -344,6 +342,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
   </section>
 )}
 
+{!isAbout && (
 <section class="fband">
   <div class="container">
     <h2>{isAbout ? 'Ready to weave?' : 'Questions, comments, compliments, next steps?'}</h2>
@@ -355,6 +354,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
     </div>
   </div>
 </section>
+)}
 
 {isAbout && (
   <script is:inline>
@@ -530,6 +530,19 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
   }
 
   .wstorm { border-top: 2px solid var(--peach); }
+  .wdoors { margin-top: var(--s-7); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+  .wdoor {
+    display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start;
+    padding: var(--s-6); background: var(--bone-warm);
+    border-radius: var(--r-lg); border: 1px solid var(--bone-edge);
+  }
+  .wdoor-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--peach-deep); }
+  .wdoor-h { font-family: var(--font-display); font-size: var(--t-xl); color: var(--ink); font-weight: 400; line-height: 1.25; }
+  .wdoor p:not(.wdoor-n) { font-size: var(--t-md); line-height: var(--lh-normal); color: var(--ink-muted); flex: 1; }
+  .wdoor .btn { margin-top: var(--s-2); }
+  @media (max-width: 900px) { .wdoors { grid-template-columns: 1fr; } }
+  .winquiry-h { font-family: var(--font-display); font-size: var(--t-xl); color: var(--ink); scroll-margin-top: 110px; }
+  #winquiry { scroll-margin-top: 110px; margin-top: var(--s-8); }
   .wstorm :global(.wcallout) { margin-bottom: var(--s-8); }
   :global(.wstorm .eyebrow) { color: var(--peach-deep); }
 
