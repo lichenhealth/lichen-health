@@ -57,15 +57,15 @@ const { alpha = false } = Astro.props;
   .weco { margin-top: var(--s-6); }
   .weco__pair {
     display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: center; gap: var(--s-4);
+    align-items: start; gap: var(--s-4);
   }
   /* Community and Concierge don't sit in sequence, they feed each other —
      the lemniscate is the claim, drawn on the seam between them. */
   .weco__inf {
     font-family: var(--font-display); font-size: 34px; line-height: 1;
-    color: var(--peach); user-select: none;
+    color: var(--peach); user-select: none; align-self: center;
   }
-  .wcol { display: flex; flex-direction: column; gap: var(--s-3); position: relative; }
+  .wcol { display: flex; flex-direction: column; gap: var(--s-3); position: relative; min-width: 0; container-type: inline-size; }
   .wcol--illustrated {
     flex-direction: row; align-items: flex-start; justify-content: center;
     gap: var(--s-5); flex-wrap: wrap;
@@ -84,6 +84,16 @@ const { alpha = false } = Astro.props;
   }
   .wcol-title { font-family: var(--font-display); font-size: var(--t-xl); color: var(--ink); font-weight: 400; }
   .wcol p { font-size: var(--t-md); line-height: var(--lh-normal); color: var(--ink-muted); }
+  /* EVERY WIDTH, BY THE COLUMN'S OWN ROOM (founder 2026-12-02, an in-between
+     window: "make sure it cleanly opens up and widens at all widths
+     dynamically, and this one is pretty awful"): words sit beside the phone
+     only when the column really holds both (290 + gap + 236); otherwise the
+     words run the column's full width and the phone centres beneath them —
+     never a one-word ribbon beside a phone that overflows its column. */
+  @container (max-width: 579px) {
+    .wcol-text { max-width: 100%; flex-basis: 100%; }
+    .wcol--illustrated { justify-content: center; }
+  }
   @media (max-width: 720px) {
     .weco__pair { grid-template-columns: 1fr; }
     .weco__inf { text-align: center; }
