@@ -10,17 +10,18 @@
 import PhoneShot from './PhoneShot.astro';
 import ScenePair from './ScenePair.astro';
 const PLANTS = '#98BE4D';
+const PLANTS_DEEP = '#5E7F24';
 interface Stop {
   emoji: string; x: number; y: number;
   name: string; sub: string; sub2?: string; sub2color?: string;
   lx: number; ly: number; anchor: 'start' | 'end' | 'middle';
 }
 const YOUTH_STOPS: Stop[] = [
-  { emoji: '🧒', x: 44, y: 48, name: 'a young person', sub: 'curious, still whole', lx: 46, ly: 82, anchor: 'middle' },
-  { emoji: '🤲', x: 190, y: 60, name: 'their guardians', sub: 'weave the first web', lx: 212, ly: 56, anchor: 'start' },
-  { emoji: '🌱', x: 112, y: 136, name: 'an elder’s hands', sub: 'teaching in person', lx: 92, ly: 132, anchor: 'end' },
-  { emoji: '🎨', x: 268, y: 150, name: 'what they make', sub: 'offered with a guardian’s yes', sub2: 'earns Current-cy', sub2color: 'var(--peach-deep)', lx: 262, ly: 180, anchor: 'middle' },
-  { emoji: '🏡', x: 96, y: 214, name: 'the neighborhood', sub: 'their work comes back to it', lx: 96, ly: 244, anchor: 'middle' },
+  { emoji: '👧', x: 44, y: 48, name: 'Ruby, eleven', sub: 'dreams of a life in art', lx: 46, ly: 82, anchor: 'middle' },
+  { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'takes on apprentices', sub2: 'drawn back into community', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
+  { emoji: '🎨', x: 112, y: 136, name: 'what she makes', sub: 'sells with a yes', sub2: 'earns Current-cy', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
+  { emoji: '🤲', x: 268, y: 150, name: 'her mom', sub: 'manages her income', sub2: 'until Ruby is ready', lx: 262, ly: 180, anchor: 'middle' },
+  { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches her to budget for her future', lx: 96, ly: 244, anchor: 'middle' },
 ];
 ---
 <ScenePair eyebrow="Young people · Ruby's first web">
@@ -29,14 +30,13 @@ const YOUTH_STOPS: Stop[] = [
     <figcaption style="margin:6px 2px 0;font-size:11px;color:var(--ink-faint);text-align:right">Photo: <a href="https://unsplash.com/photos/a-young-girl-sitting-at-a-table-with-crayons-on-it-TxQJ3Y_JQ8s" style="color:inherit">Tim Mossholder, Unsplash</a></figcaption>
   </figure>
   <svg slot="map" viewBox="0 0 340 262" role="img"
-    aria-label="A map route: a young person, curious and still whole; their guardians weave the first web; an elder teaches seed-starting in person; what the child makes is counted in their own name and earns Current-cy; their work returns to the neighborhood.">
+    aria-label="A map route: Ruby, eleven, dreams of a life in art; an elder takes her on as an apprentice and is drawn back into community; what Ruby makes sells with a yes and earns Current-cy; her mom manages her income until Ruby is ready; her AI Partner teaches her to budget for her future.">
     <path d="M-10,104 q45,-12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.5" />
     <path d="M-10,180 q45,10 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
     <path d="M44,48 C92,20 148,34 190,60 C222,82 152,110 112,136 C82,156 200,140 268,150"
       fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
     <path d="M282,158 C335,168 336,206 300,214 C230,230 160,220 112,212"
       fill="none" stroke={PLANTS} stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.85" />
-    <text x="150" y="24" font-size="11" text-anchor="middle">✨</text>
     {YOUTH_STOPS.map((s) => (
       <g>
         <circle cx={s.x} cy={s.y} r="16" fill="var(--bone-warm)" stroke="var(--bone-edge)" stroke-width="1.2" />
@@ -51,15 +51,15 @@ const YOUTH_STOPS: Stop[] = [
   <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, eleven, asks Claude to say yes to a buyer for her seed-paper cards. Claude explains that her mom Maria holds her account and says yes before anything changes hands, and that what Ruby earns lands in her own name." />
 
   <Fragment slot="capmap">
-    Children arrive whole. The current economy spends years trading their joy and curiosity
-    for compliance — this is the group it reaches last and costs the most. Reaching them
-    early is the cheapest repair there is.
+    Ruby is eleven and wants to turn her art into a living. Most families today are small and
+    stretched, and elders are often left isolated, when they&rsquo;re meant to be our wise
+    stewards. On Lichen, an elder in Ruby&rsquo;s community takes her on as an apprentice in
+    her free time, and the elder is woven back into the life of the community through her.
   </Fragment>
   <Fragment slot="capphone">
-    A young person&rsquo;s Lichen is making and learning, not a feed: a web their guardians
-    weave, elders who teach in person, and real earnings counted in their own name. They can
-    offer what they make — and a guardian&rsquo;s yes stands between them and every purchase,
-    sale and meeting.
+    Ruby can sell what she makes, and her mom manages the income until Ruby is mature enough
+    to manage it herself. Her earnings arrive as Current-cy in her own name, and her AI
+    Partner helps her learn to budget and plan for a future as an artist.
   </Fragment>
 </ScenePair>
 
