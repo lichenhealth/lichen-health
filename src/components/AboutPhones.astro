@@ -23,7 +23,7 @@ import AppIcon from './AppIcon.astro';
   </div>
 
   <div class="ph-col">
-  <PhoneFrame initial="K" active="home" avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/kai.jpg">
+  <PhoneFrame initial="K" active="home" title="Eagle Cohort" scrolled avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/kai.jpg">
     {/* The group's photo is the frozen header (founder 2026-12-01): it rides
         the top bar's mark slot, and the course scrolls up under it. */}
     {/* No kind badge: the name under the photo says where you are, as in the
@@ -31,9 +31,6 @@ import AppIcon from './AppIcon.astro';
     <span slot="center" class="ph-mark-wrap">
       <img class="ph-mark-img" src="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg?v=2" alt="" loading="lazy" />
     </span>
-    <div class="ph-space">
-      <p class="ph-space-name">Eagle Cohort</p>
-    </div>
     {/* The retired All/Social/Actionable feed tabs are GONE (the app
         dropped them — the icon row leads with the Feed door now). Doors in
         the platform's real order: search · post · assistant, the hairline,
@@ -156,6 +153,10 @@ import AppIcon from './AppIcon.astro';
   /* The section doors, in the platform's real order: search · post ·
      assistant, then the hairline, then Feed + this space's own rooms. */
   .ph-doors { display: flex; align-items: flex-start; gap: 4px; padding: 0 8px 8px; }
+  /* Icons line up LEFT and new rooms add to the right — the platform's
+     grammar, never spread evenly across the row (founder 2026-12-02). */
+  .ph-doors--lenses { justify-content: flex-start; gap: 10px; padding-left: 22px; }
+  .ph-doors--lenses .ph-door { flex: 0 0 auto; min-width: 30px; }
   .ph-door { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; min-width: 0; }
   .ph-door-circ {
     width: 26px; height: 26px; border-radius: 50%;
@@ -179,6 +180,7 @@ import AppIcon from './AppIcon.astro';
      a gray hairline, then Feed and the group's rooms below. */
   .ph-doors--tools { justify-content: flex-start; gap: 14px; padding: 0 22px 7px; border-bottom: 0.5px solid var(--bone-edge); margin: 0 14px 7px; padding-left: 8px; }
   .ph-doors--tools .ph-door { flex: 0 0 auto; }
+  .ph-doors--tools { padding-top: 12px; }
   .ph-doors-gap { width: 1px; align-self: stretch; background: var(--bone-edge); flex-shrink: 0; margin: 2px 3px; }
   /* THE CONVERSATION (refreshed 2026-10-05 to the app's real grammar):
      Claude's bubbles sit LEFT with the silicon face beside them, yours sit

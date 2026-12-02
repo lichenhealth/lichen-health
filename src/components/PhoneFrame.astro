@@ -15,6 +15,9 @@ export interface Props {
   /** Space pages carry no section mark — the kind's glyph sits beside its
    *  word under the name instead (founder 2026-08-05). */
   mark?: boolean;
+  /** The section/entity name under the mark, inside the frozen header —
+   *  the app's titled top bar (founder 2026-12-02). */
+  title?: string;
   /** Frame width in px. 300 is the standalone size; the five ways-in
    *  mockups run narrower so the section doesn't scroll forever. */
   w?: number;
@@ -23,7 +26,7 @@ export interface Props {
   /** A photo for the signed-in member's chip (falls back to the initial). */
   avatarSrc?: string;
 }
-const { initial = 'G', active = 'home', mark = true, w = 300, scrolled = false, avatarSrc } = Astro.props;
+const { initial = 'G', active = 'home', mark = true, w = 300, scrolled = false, avatarSrc, title } = Astro.props;
 // The REAL mobile nav as of 2026-10 (BottomNav.tsx in the app, founder
 // 2026-09-13: the wallet is a nav door; Saved grew into Drive; Profile
 // lives in the hamburger): Lichen · Concierge · Chat · Calendar · Drive ·
@@ -46,7 +49,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <svg class="pf-batt" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="12" height="8" rx="1.8" fill="currentColor"/><path d="M22.8 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor" opacity="0.4"/></svg>
     </span>
   </div>
-  <div class={'pf-top' + (mark ? ' pf-top--mark' : '')} aria-hidden="true">
+  <div class={'pf-top' + (mark ? ' pf-top--mark' : '') + (mark && title ? ' pf-top--titled' : '')} aria-hidden="true">
     <span class="pf-circ"><AppIcon name="menu" size={15} /></span>
     <span class="pf-circ"><AppIcon name="chevron-left" size={15} /></span>
     {mark && <span class="pf-circ pf-mark"><slot name="center">
@@ -58,6 +61,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M5 0.6C4.1 2 3.5 2.9 3.5 3.9a1.5 1.5 0 1 0 3 0C6.5 2.9 5.9 2 5 0.6z" fill="#E8A268"/><rect x="3.1" y="6.5" width="3.8" height="8.8" rx="1" fill="none" stroke="currentColor" stroke-width="0.9"/></svg>
     </span>
     <span class="pf-circ"><AppIcon name="bell" size={15} /></span>
+    {mark && title && <span class="pf-title">{title}</span>}
   </div>
   <div class="pf-body"><slot /></div>
   <nav class="pf-nav" aria-hidden="true">
@@ -185,4 +189,16 @@ const NAV: { key: Props['active']; label: string }[] = [
      2026-12-01) — a mock opts in with scrolled. */
   .pf--scrolled .pf-top { border-bottom: 0.5px solid var(--bone-edge); box-shadow: 0 5px 9px -7px rgba(18, 24, 28, 0.22); }
   .pf--narrow .pf-top--mark { height: 92px; }
+  /* THE TITLED HEADER — measured against the real app's screenshots on
+     /about (390px app scaled into this frame), so a mock's circles, mark,
+     name and the cut where content scrolls under sit exactly where a real
+     screen's do (founder 2026-12-02: "the same size in the exact same
+     position and the same cut"). */
+  .pf-top--titled { height: 162px; padding-top: 17px; }
+  .pf-top--titled .pf-mark { top: 59px; width: 51px; height: 51px; }
+  .pf-title {
+    position: absolute; left: 0; right: 0; top: 113px; text-align: center;
+    font-family: var(--font-display); font-weight: 500; font-size: 21px;
+    line-height: 1.1; letter-spacing: -0.01em; color: var(--ink);
+  }
 </style>
