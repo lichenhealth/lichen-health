@@ -42,7 +42,12 @@ const hasImage = Astro.slots.has('image');
   .sp-col { display: flex; flex-direction: column; align-items: center; flex: 1 1 300px; max-width: 460px; }
   .sp-image { width: 100%; margin-bottom: var(--s-4); }
   .sp-image :global(img) {
+    /* Founder 2026-12-01: never cut a face off. A photo is cropped by LOOKING at it:
+       the default leans to the upper third (where heads are in most people photos),
+       and every scene image sets its own object-position — and, for a portrait
+       photo, a taller aspect-ratio — inline on the <img>, chosen after viewing it. */
     display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+    object-position: 50% 30%;
     border-radius: var(--r-lg);
   }
   .sp-mapcard {
