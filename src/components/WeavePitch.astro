@@ -288,29 +288,30 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
       <p class="wbody">Lichen&rsquo;s business model and technology are architected in service of a healthier society, but they only come alive when enough of us put our energy into building it. There are three ways to begin.</p>
       <div class="wdoors">
         <div class="wdoor">
-          <p class="wdoor-n">Join</p>
-          <h3 class="wdoor-h">Bring your life onto Lichen</h3>
-          <p>Move your calendar, events, goods, services and relationships onto a platform built for your health. Member subscriptions fund the infrastructure a healthier society runs on, and membership is free while we&rsquo;re in alpha.</p>
+          <p class="wdoor-n">One</p>
+          <h3 class="wdoor-h">Join as an alpha tester</h3>
+          <p>Bring your life onto Lichen: your calendar, events, goods, services and the people you trust. Help us make it better as we build, and if it becomes what we&rsquo;re working toward, stay on as a subscriber. Membership is free while we&rsquo;re in alpha. You can also bring your group, community, organization or place.</p>
           <a href="/signup" class="btn btn-primary btn-up">Request an invitation</a>
+          <a href="#five-ways" class="wlink" data-open-five>See the five ways to weave in →</a>
         </div>
         <div class="wdoor">
-          <p class="wdoor-n">Give</p>
-          <h3 class="wdoor-h">Join the Founders Circle</h3>
-          <p>The Founders Circle is our donor community: the people whose gifts fund the buildout and widen its reach. Give once or pledge toward the build, and help shape where Lichen grows next.</p>
-          <a href="/founders-circle" class="btn btn-primary btn-up">Join the Founders Circle</a>
-          <a href="/donate" class="wlink">Or make a one-time donation →</a>
+          <p class="wdoor-n">Two</p>
+          <h3 class="wdoor-h">Make a donation</h3>
+          <p>Gifts fund the buildout and widen Lichen&rsquo;s reach. Every donor is invited into the Founders Circle, our donor community. There&rsquo;s no obligation, just a chance to connect with others who want to put their resources toward a healthier future.</p>
+          <a href="/donate" class="btn btn-primary btn-up">Donate</a>
+          <a href="/founders-circle" class="wlink">About the Founders Circle →</a>
         </div>
         <div class="wdoor">
-          <p class="wdoor-n">Weave in</p>
-          <h3 class="wdoor-h">Bring what you steward</h3>
-          <p>A group, a community, a practice, a piece of land. Tell us who you are and what you&rsquo;d like to weave in, and a real person will write back to begin the conversation.</p>
-          <a href="#winquiry" class="btn btn-primary btn-up">Start the conversation</a>
+          <p class="wdoor-n">Three</p>
+          <h3 class="wdoor-h">Help in another way</h3>
+          <p>Volunteer your time, lend your expertise or share resources. Tell me what you&rsquo;d like to offer, and we&rsquo;ll find where it fits.</p>
+          <a href="/book/galyn/time" class="btn btn-primary btn-up">Book a time to chat</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="fsection wsection wsection--alt">
+  <section class="fsection wsection wsection--alt" id="five-ways" hidden>
     <div class="container">
       <h2 class="display h-2">Five ways to weave in</h2>
       <p class="wbody">The web holds one person and a whole valley on the same terms. Whether you arrive as yourself, with a crew you already run, a community you belong to, the organization you built or the land you steward, there is a way in that fits, and each one strengthens the others.</p>
@@ -318,20 +319,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
     </div>
   </section>
 
-  <section class="fsection wsection" id="weave-with-us-form">
-    <div class="container">
-      <form class="winquiry" id="winquiry">
-        <p class="winquiry-h">Tell us what you&rsquo;d weave in</p>
-        <div class="winquiry-row">
-          <input type="text" name="name" placeholder="Your name" required />
-          <input type="email" name="email" placeholder="Your email" required />
-        </div>
-        <textarea name="message" rows="4" placeholder="Who are you, and what would weaving in look like?" required></textarea>
-        <button type="submit" class="btn btn-primary btn-up">Send</button>
-        <p class="winquiry-status" id="winquiry-status" role="status"></p>
-      </form>
-    </div>
-  </section>
+
   </>
 )}
 
@@ -363,6 +351,15 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
 
 {isAbout && (
   <script is:inline>
+    // Door one's link opens the five ways (founder 2026-12-02: part of the join flow).
+    (function () {
+      var sec = document.getElementById('five-ways');
+      function open(scroll) { if (!sec) return; sec.hidden = false; if (scroll) sec.scrollIntoView({ behavior: 'smooth' }); }
+      document.querySelectorAll('[data-open-five]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); open(true); history.replaceState(null, '', '#five-ways'); });
+      });
+      if (location.hash === '#five-ways') open(true);
+    })();
     // FAQ live search — hide items whose question+answer miss the query.
     (function () {
       var input = document.getElementById('wfaq-search');
@@ -545,6 +542,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
   .wdoor-h { font-family: var(--font-display); font-size: var(--t-xl); color: var(--ink); font-weight: 400; line-height: 1.25; }
   .wdoor p:not(.wdoor-n) { font-size: var(--t-md); line-height: var(--lh-normal); color: var(--ink-muted); flex: 1; }
   .wdoor .btn { margin-top: var(--s-2); }
+  #five-ways { scroll-margin-top: 90px; }
   @media (max-width: 900px) { .wdoors { grid-template-columns: 1fr; } }
   .winquiry-h { font-family: var(--font-display); font-size: var(--t-xl); color: var(--ink); scroll-margin-top: 110px; }
   #winquiry { scroll-margin-top: 110px; margin-top: var(--s-8); }
