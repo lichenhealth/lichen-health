@@ -38,7 +38,7 @@ const { alpha = false } = Astro.props;
         <p>The corrective social network, where you can connect, host events, organize in groups, curate community and manage your schedule — one trusted web for your whole life, with no follower counts, no leaderboards, and a dedication to authentic connection, collaboration and co-creation, not performance.</p>
         <a href="/signup" class="wlink">Join the network →</a>
       </div>
-      <div class="wcol-phone"><CommunityConciergeMockups variant="community" /></div>
+      <div class="wcol-phone"><CommunityConciergeMockups variant="community" w={236} /></div>
     </div>
     <span class="weco__inf" aria-hidden="true">∞</span>
     <div class="wcol wcol--illustrated">
@@ -48,7 +48,7 @@ const { alpha = false } = Astro.props;
         <p>A holistic, quantum healthcare system where your care team forms around you, while human wisdom and AI work together to track your Web of Wellbeing and coordinate the next, best step in your journey of healing and realizing your full potential.</p>
         <a href="/care" class="wlink">Learn more about the care model →</a>
       </div>
-      <div class="wcol-phone"><CommunityConciergeMockups variant="concierge" /></div>
+      <div class="wcol-phone"><CommunityConciergeMockups variant="concierge" w={236} /></div>
     </div>
   </div>
 </div>
@@ -67,13 +67,13 @@ const { alpha = false } = Astro.props;
   }
   .wcol { display: flex; flex-direction: column; gap: var(--s-3); position: relative; }
   .wcol--illustrated {
-    flex-direction: row; align-items: flex-start; justify-content: space-between;
+    flex-direction: row; align-items: flex-start; justify-content: center;
     gap: var(--s-5); flex-wrap: wrap;
   }
   /* Capped against the column's own width minus the phone (see history):
      flexbox wraps on flex-basis, so a flat max-width still pushed the phone
      below the text on narrower desktops. */
-  .wcol-text { flex: 0 1 360px; max-width: min(360px, calc(100% - 206px)); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; align-items: flex-start; }
+  .wcol-text { flex: 0 1 290px; max-width: min(290px, calc(100% - 262px)); display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; align-items: flex-start; }
   .wcol-phone { flex: 0 0 auto; margin-top: var(--s-2); }
   .walpha {
     padding: 3px 14px; border-radius: var(--r-full);
@@ -87,5 +87,6 @@ const { alpha = false } = Astro.props;
   @media (max-width: 720px) {
     .weco__pair { grid-template-columns: 1fr; }
     .weco__inf { text-align: center; }
+    .wcol-text { max-width: 100%; flex-basis: 100%; }
   }
 </style>

@@ -107,7 +107,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
 
     <section class="fsection wsection">
       <div class="container">
-        <h2 class="display h-2">Community and care, woven together</h2>
+        <h2 class="display h-2 wcenter">Community and care, woven together</h2>
         {/* Per-prospect illustration of Community and Care, sitting directly
             above the two cards it makes real. Optional: a deck that passes
             nothing simply shows the cards. */}
@@ -188,7 +188,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
 
   <section class="fsection wsection wsection--alt">
     <div class="container">
-      <h2 class="display h-2">Community and care, woven together</h2>
+      <h2 class="display h-2 wcenter">Community and care, woven together</h2>
       <EcosystemStack />
       <h3 class="display h-2 wsub">The medium is the medicine</h3>
       <p class="wbody">In 1964, Marshall McLuhan wrote that “the medium is the message.” His point was that technology changes us as much as, if not more than, the content it carries. The car could have brought us closer to one another. Instead, it gave us suburbs, long commutes and neighbors we’ve never met. Email could have shortened our workday. Instead, corporations used it to encourage us to take our work home with us. Social media could have deepened our relationships. Instead, feeds competed for our attention, pulling our focus away from each other with content that keeps us scrolling, leaving us more anxious, divided and alone.</p>
@@ -479,6 +479,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
      them and slot headings sat flush against the copy above (founder
      2026-08-08: "more space is needed here"). */
   :global(.wsub) { margin-top: var(--s-9); }
+  @media (min-width: 721px) { .wcenter { text-align: center; } }
 
   :global(.wlink) { font-size: var(--t-sm); color: var(--peach-deep); text-decoration: underline; text-underline-offset: 3px; }
   :global(.wlink:hover) { color: var(--rust); }
