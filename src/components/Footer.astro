@@ -28,6 +28,7 @@ const year = new Date().getFullYear();
         <form id="footSub">
           <input type="email" name="email" placeholder="Your email" aria-label="Email" />
           <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Subscribe</button>
+          <p id="footSubNote" role="status" style="margin:8px 0 0;font-size:14px;min-height:1em"></p>
         </form>
         <div class="fsocials">
           <a href={socials.instagram} target="_blank" rel="noopener">Instagram</a>
@@ -44,8 +45,36 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <script>
-  document.getElementById('footSub')?.addEventListener('submit', (e) => {
+  // Saves the address into Lichen's own stay-in-touch list (public anon key;
+  // the RPC is the only door and never reveals whether an address is new).
+  const form = document.getElementById('footSub') as HTMLFormElement | null;
+  const note = document.getElementById('footSubNote');
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    location.href = '/get-involved';
+    const input = form.querySelector('input[name="email"]') as HTMLInputElement;
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    const email = input.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      if (note) note.textContent = 'That doesn\u2019t look like an email address.';
+      return;
+    }
+    btn.disabled = true;
+    try {
+      const r = await fetch('https://mjqnaevertyzgjlpwynr.supabase.co/rest/v1/rpc/stay_in_touch_subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'sb_publishable_pw5ENFOu9gJSXmULI3BW1A_hcUs-xO6',
+        },
+        body: JSON.stringify({ p_email: email, p_source: 'footer:' + location.pathname.slice(0, 30) }),
+      });
+      if (!r.ok) throw new Error();
+      input.value = '';
+      if (note) note.textContent = 'Thank you \u2014 we\u2019ll be in touch.';
+    } catch {
+      if (note) note.textContent = 'Something went wrong. Please try again in a moment.';
+    } finally {
+      btn.disabled = false;
+    }
   });
 </script>
