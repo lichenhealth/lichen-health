@@ -13,12 +13,12 @@ const PLANTS = '#98BE4D';
 const PLANTS_DEEP = '#5E7F24';
 interface Stop {
   emoji: string; x: number; y: number;
-  name: string; sub: string; sub2?: string; sub3?: string; sub2color?: string;
+  name: string; sub: string; sub2?: string; sub3?: string; sub4?: string; sub5?: string; sub2color?: string;
   lx: number; ly: number; anchor: 'start' | 'end' | 'middle';
 }
 const YOUTH_STOPS: Stop[] = [
   { emoji: '👧', x: 44, y: 48, name: 'Ruby, 9', sub: 'learning to knit', lx: 46, ly: 82, anchor: 'middle' },
-  { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'teaches the craft she’s mastered', sub2: 'feels included in the community', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
+  { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'teaches the craft she’s mastered', sub2: 'feels included in the community', sub3: 'and a family who cherishes her', sub4: 'as a person, and as a teacher', sub5: 'for their child', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
   { emoji: '🧶', x: 112, y: 136, name: 'what they make', sub: 'Ruby lists on Art and', sub2: 'Marketplace, with her', sub3: 'mom’s supervision', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
   { emoji: '🤲', x: 268, y: 150, name: 'her mom', sub: 'supervises her storefront', sub2: 'and loops in the elder', lx: 262, ly: 180, anchor: 'middle' },
   { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches Ruby to budget', sub2: 'and helps the elder', sub3: 'become tech savvy', lx: 96, ly: 244, anchor: 'middle' },
@@ -30,7 +30,7 @@ const YOUTH_STOPS: Stop[] = [
     <figcaption style="margin:6px 2px 0;font-size:11px;color:var(--ink-faint);text-align:right">Photo: <a href="https://www.pexels.com/photo/grandmother-showing-girl-how-to-knit-5691914/" style="color:inherit">Alex Green, Pexels</a></figcaption>
   </figure>
   <svg slot="map" viewBox="0 0 340 290" role="img"
-    aria-label="A map route: Ruby, 9, is learning to knit from an elder in her community, who teaches the craft she has mastered and feels included in the community; Ruby lists what they make on Art and Marketplace with her mom&rsquo;s supervision; her mom supervises her storefront and loops in the elder; Ruby&rsquo;s AI Partner teaches her to budget and helps the elder become tech savvy.">
+    aria-label="A map route: Ruby, 9, is learning to knit from an elder in her community, who teaches the craft she has mastered and feels included in the community and a family who cherishes her as a person and as a teacher for their child; Ruby lists what they make on Art and Marketplace with her mom&rsquo;s supervision; her mom supervises her storefront and loops in the elder; Ruby&rsquo;s AI Partner teaches her to budget and helps the elder become tech savvy.">
     <path d="M-10,104 q45,-12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.5" />
     <path d="M-10,180 q45,10 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
     <path d="M44,48 C92,20 148,34 190,60 C222,82 152,110 112,136 C82,156 200,140 268,150"
@@ -47,11 +47,13 @@ const YOUTH_STOPS: Stop[] = [
         <text x={s.lx} y={s.ly + 12} font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor={s.anchor}>{s.sub}</text>
         {s.sub2 && <text x={s.lx} y={s.ly + 24} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub2}</text>}
         {s.sub3 && <text x={s.lx} y={s.ly + 36} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub3}</text>}
+        {s.sub4 && <text x={s.lx} y={s.ly + 48} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub4}</text>}
+        {s.sub5 && <text x={s.lx} y={s.ly + 60} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub5}</text>}
       </g>
     ))}
   </svg>
 
-  <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, 9, tells her AI Partner that the scarves she knits with Mei Wong have two buyers on Marketplace. Claude tags her mom, Jia Chen, says it has scheduled a time for Jia and Mei to agree how to split the revenue, and that it is helping Mei's AI Partner set up an online marketplace that can be Ruby's storefront until she's 18." />
+  <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, 9, tells her AI Partner that the scarves she knits with Mei Wong have two buyers on Marketplace. Claude tags her mom, Jia Chen, and says it has scheduled a time for Jia and Mei to agree how to split the revenue; since Mei isn&rsquo;t much for technology, it is helping Ruby set up their storefront on Marketplace so her mom doesn&rsquo;t have to." />
 
   <Fragment slot="capmap">
     Ruby is 9, and an elder in her community is teaching her to knit. Most families today
@@ -59,8 +61,8 @@ const YOUTH_STOPS: Stop[] = [
     our wise stewards. On Lichen, the two of them found each other.
   </Fragment>
   <Fragment slot="capphone">
-    The elder isn&rsquo;t much for technology, so Ruby&rsquo;s mom puts their work up on Art
-    and Marketplace for her, and now they have buyers. The two women agree on a fair division
+    The elder isn&rsquo;t much for technology, so Ruby&rsquo;s AI Partner helps her put their work
+    up on Art and Marketplace (her mom doesn&rsquo;t have to), and now they have buyers. The two women agree on a fair division
     of the proceeds. Ruby&rsquo;s share arrives as Current-cy in her own name, and her AI Partner
     teaches her to budget it and to share fairly. What comes back to the elder is more than
     income: a way into a marketplace she couldn&rsquo;t have reached on her own, and a family
