@@ -479,8 +479,10 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
      — Astro scopes styles by component, so the plain selector never reached
      them and slot headings sat flush against the copy above (founder
      2026-08-08: "more space is needed here"). */
-  :global(.wsub) { margin-top: var(--s-9); }
+  :global(.wsub) { margin-top: var(--s-8); }
+  :global(.wsub + .wbody) { margin-top: var(--s-6); }
   .wbolt { width: 0.85em; height: 0.85em; color: var(--peach-deep); vertical-align: -0.08em; margin-right: 0.12em; }
+  .wcenter { margin-top: calc(-1 * var(--s-6)); margin-bottom: var(--s-8); }
   @media (min-width: 721px) { .wcenter { text-align: center; } }
 
   :global(.wlink) { font-size: var(--t-sm); color: var(--peach-deep); text-decoration: underline; text-underline-offset: 3px; }
