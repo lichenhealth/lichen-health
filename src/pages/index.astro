@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { heroes, galynPhoto } from '../data/images';
+import { heroes } from '../data/images';
 const projects = [
   { name: 'Care', href: '/care', img: heroes['care-model'] },
   { name: 'Business', href: '/business', img: heroes['business'] },
@@ -25,22 +25,10 @@ const projects = [
     </div>
   </section>
 
-  <section class="fsection">
-    <div class="container welcome-grid">
-      <div class="welcome-pic"><img src={galynPhoto} alt="Galyn" /></div>
-      <div class="welcome-copy">
-        <span class="eyebrow">Welcome</span>
-        <h2 class="display">Holistic Healthcare, Community and a Corrective Economy</h2>
-        <p>Galyn is a tech professional turned trauma therapist. After years of watching people heal themselves with proper resourcing and support, she felt called to found a social network that weaves earth wisdom with modern science and technology to bring community-based, earth-based, holistic functional medicine to all.</p>
-        <a href="/ourstory" class="btn btn-primary btn-up">Our Story</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="fband">
+  <section class="fband fband--bone">
     <div class="container">
       <h2>Lichen puts you at the center of your care</h2>
-      <a href="https://www.youtube.com/watch?v=dCNrSoiUSSs" target="_blank" rel="noopener" class="btn btn-light btn-up">▶ See our video</a>
+      <a href="https://www.youtube.com/watch?v=dCNrSoiUSSs" target="_blank" rel="noopener" class="btn btn-primary btn-up">▶ See our video</a>
     </div>
   </section>
 
@@ -71,9 +59,6 @@ const projects = [
 </BaseLayout>
 
 <style>
-  .welcome-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
-  .welcome-pic img { width: 100%; height: auto; display: block; }
-  .welcome-copy h2 { font-size: clamp(28px,3.4vw,44px); line-height: 1.08; margin: 14px 0 22px; }
-  .welcome-copy p { font-size: 18px; color: var(--ink-soft); line-height: 1.65; font-weight: 300; margin-bottom: 26px; max-width: 52ch; }
-  @media (max-width: 860px) { .welcome-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .fband--bone { background: var(--bone); color: var(--ink); }
+  .fband--bone h2 { color: var(--ink); }
 </style>
