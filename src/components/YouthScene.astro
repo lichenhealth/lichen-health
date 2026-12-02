@@ -19,9 +19,9 @@ interface Stop {
 const YOUTH_STOPS: Stop[] = [
   { emoji: '👧', x: 44, y: 48, name: 'Ruby, nine', sub: 'learning to knit', lx: 46, ly: 82, anchor: 'middle' },
   { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'teaches what she knows', sub2: 'drawn back into community', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
-  { emoji: '🧶', x: 112, y: 136, name: 'what they make', sub: 'Ruby lists it on', sub2: 'Art and Marketplace', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
+  { emoji: '🧶', x: 112, y: 136, name: 'what they make', sub: 'Ruby’s mom lists it on', sub2: 'Art and Marketplace', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
   { emoji: '🤲', x: 268, y: 150, name: 'her mom', sub: 'agrees a fair split', sub2: 'with the elder', lx: 262, ly: 180, anchor: 'middle' },
-  { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches her to budget her share', lx: 96, ly: 244, anchor: 'middle' },
+  { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches Ruby to budget', sub2: 'and to share fairly', lx: 96, ly: 244, anchor: 'middle' },
 ];
 ---
 <ScenePair eyebrow="Young people · Ruby's first web">
@@ -29,14 +29,18 @@ const YOUTH_STOPS: Stop[] = [
     <img style="aspect-ratio:3/2;object-position:50% 30%" src="/img/2026/01/ruby-knitting.jpg" alt="An elder sits with her arms around Ruby, guiding her hands as they knit a pink scarf together." loading="lazy" />
     <figcaption style="margin:6px 2px 0;font-size:11px;color:var(--ink-faint);text-align:right">Photo: <a href="https://www.pexels.com/photo/grandmother-showing-girl-how-to-knit-5691914/" style="color:inherit">Alex Green, Pexels</a></figcaption>
   </figure>
-  <svg slot="map" viewBox="0 0 340 262" role="img"
-    aria-label="A map route: Ruby, nine, is learning to knit from an elder in her community, who is drawn back into community through her; Ruby lists what they make together on Art and Marketplace; her mom agrees a fair split of the proceeds with the elder; her AI Partner teaches Ruby to budget her share.">
+  <svg slot="map" viewBox="0 0 340 276" role="img"
+    aria-label="A map route: Ruby, nine, is learning to knit from an elder in her community; Ruby&rsquo;s mom lists what they make together on Art and Marketplace and agrees a fair split with the elder; what flows back to the elder is Current-cy and a family; Ruby&rsquo;s AI Partner teaches her to budget and to share fairly.">
     <path d="M-10,104 q45,-12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.5" />
     <path d="M-10,180 q45,10 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
     <path d="M44,48 C92,20 148,34 190,60 C222,82 152,110 112,136 C82,156 200,140 268,150"
       fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
     <path d="M282,158 C335,168 336,206 300,214 C230,230 160,220 112,212"
       fill="none" stroke={PLANTS} stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.85" />
+    <path d="M260,136 C250,112 212,106 194,80" fill="none" stroke={PLANTS_DEEP} stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" marker-end="url(#ruby-back)" />
+    <defs><marker id="ruby-back" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={PLANTS_DEEP} /></marker></defs>
+    <text x="300" y="108" font-size="9" font-style="italic" fill="var(--peach-deep)" text-anchor="middle">Current-cy</text>
+    <text x="300" y="120" font-size="9" font-style="italic" fill={PLANTS_DEEP} text-anchor="middle">and a family</text>
     {YOUTH_STOPS.map((s) => (
       <g>
         <circle cx={s.x} cy={s.y} r="16" fill="var(--bone-warm)" stroke="var(--bone-edge)" stroke-width="1.2" />
@@ -53,14 +57,15 @@ const YOUTH_STOPS: Stop[] = [
   <Fragment slot="capmap">
     Ruby is nine, and an elder in her community is teaching her to knit. Most families today
     are small and stretched, and elders are often left isolated, when they&rsquo;re meant to be
-    our wise stewards. On Lichen, the two of them found each other, and the elder is woven back
-    into the life of the community through the time they spend making things together.
+    our wise stewards. On Lichen, the two of them found each other.
   </Fragment>
   <Fragment slot="capphone">
-    The elder isn&rsquo;t much for technology, so Ruby puts their work up on Art and
-    Marketplace, and now they have buyers. Ruby&rsquo;s mom, her steward on Lichen, works out
-    a fair division of the proceeds with the elder. Ruby&rsquo;s share arrives as Current-cy in
-    her own name, and her AI Partner helps her learn to budget it.
+    The elder isn&rsquo;t much for technology, so Ruby&rsquo;s mom puts their work up on Art
+    and Marketplace for her, and now they have buyers. The two women agree on a fair division
+    of the proceeds. Ruby&rsquo;s share arrives as Current-cy in her own name, and her AI Partner
+    teaches her to budget it and to share fairly. What comes back to the elder is more than
+    income: a way into a marketplace she couldn&rsquo;t have reached on her own, and a family
+    who now knows her and looks out for her.
   </Fragment>
 </ScenePair>
 
