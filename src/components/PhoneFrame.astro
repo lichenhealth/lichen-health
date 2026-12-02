@@ -18,6 +18,9 @@ export interface Props {
   /** The section/entity name under the mark, inside the frozen header —
    *  the app's titled top bar (founder 2026-12-02). */
   title?: string;
+  /** The kind line between the picture and the title — an AppIcon name and
+   *  its word, e.g. groups · Group (founder 2026-12-02). */
+  kind?: { icon: string; word: string };
   /** Frame width in px. 300 is the standalone size; the five ways-in
    *  mockups run narrower so the section doesn't scroll forever. */
   w?: number;
@@ -26,7 +29,7 @@ export interface Props {
   /** A photo for the signed-in member's chip (falls back to the initial). */
   avatarSrc?: string;
 }
-const { initial = 'G', active = 'home', mark = true, w = 300, scrolled = false, avatarSrc, title } = Astro.props;
+const { initial = 'G', active = 'home', mark = true, w = 300, scrolled = false, avatarSrc, title, kind } = Astro.props;
 // The REAL mobile nav as of 2026-10 (BottomNav.tsx in the app, founder
 // 2026-09-13: the wallet is a nav door; Saved grew into Drive; Profile
 // lives in the hamburger): Lichen · Concierge · Chat · Calendar · Drive ·
@@ -49,7 +52,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <svg class="pf-batt" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="12" height="8" rx="1.8" fill="currentColor"/><path d="M22.8 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor" opacity="0.4"/></svg>
     </span>
   </div>
-  <div class={'pf-top' + (mark ? ' pf-top--mark' : '') + (mark && title ? ' pf-top--titled' : '')} aria-hidden="true">
+  <div class={'pf-top' + (mark ? ' pf-top--mark' : '') + (mark && title ? ' pf-top--titled' : '') + (mark && title && kind ? ' pf-top--kinded' : '')} aria-hidden="true">
     <span class="pf-circ"><AppIcon name="menu" size={15} /></span>
     <span class="pf-circ"><AppIcon name="chevron-left" size={15} /></span>
     {mark && <span class="pf-circ pf-mark"><slot name="center">
@@ -61,6 +64,7 @@ const NAV: { key: Props['active']; label: string }[] = [
       <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M5 0.6C4.1 2 3.5 2.9 3.5 3.9a1.5 1.5 0 1 0 3 0C6.5 2.9 5.9 2 5 0.6z" fill="#E8A268"/><rect x="3.1" y="6.5" width="3.8" height="8.8" rx="1" fill="none" stroke="currentColor" stroke-width="0.9"/></svg>
     </span>
     <span class="pf-circ"><AppIcon name="bell" size={15} /></span>
+    {mark && title && kind && <span class="pf-kind"><AppIcon name={kind.icon as any} size={10} />{kind.word}</span>}
     {mark && title && <span class="pf-title">{title}</span>}
   </div>
   <div class="pf-body"><slot /></div>
@@ -203,4 +207,15 @@ const NAV: { key: Props['active']; label: string }[] = [
     font-family: var(--font-display); font-weight: 500; font-size: 21px;
     line-height: 1.1; letter-spacing: -0.01em; color: var(--ink);
   }
+  /* The kind line, measured off the app (236px header for a 390px screen). */
+  .pf-top--kinded { height: 179px; }
+  .pf-kind {
+    position: absolute; left: 0; right: 0; top: 115px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: var(--font-mono, ui-monospace, monospace); font-size: 8px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #6B7479;
+  }
+  .pf-kind :global(svg) { width: 10px; height: 10px; }
+  .pf-kind :global(svg *) { stroke-width: 1.2px; }
+  .pf-top--kinded .pf-title { top: 130px; }
 </style>

@@ -23,14 +23,13 @@ import AppIcon from './AppIcon.astro';
   </div>
 
   <div class="ph-col">
-  <PhoneFrame initial="K" active="home" title="Eagle Cohort" scrolled avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/kai.jpg">
+  <PhoneFrame initial="E" active="home" title="Eagle Cohort" kind={{ icon: 'groups', word: 'Group' }} scrolled avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg?v=2">
     {/* The group's photo is the frozen header (founder 2026-12-01): it rides
         the top bar's mark slot, and the course scrolls up under it. */}
-    {/* The kind badge stays (founder 2026-12-02: "the group icon for the Eagle
-        cohort needs to go on the right screenshot") — as in the app. */}
+    {/* The kind rides its own line under the picture (founder 2026-12-02),
+        and Kai is acting AS the cohort, so its logo is the upper-right chip. */}
     <span slot="center" class="ph-mark-wrap">
       <img class="ph-mark-img" src="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg?v=2" alt="" loading="lazy" />
-      <span class="ph-mark-badge"><AppIcon name="groups" size={11} /></span>
     </span>
     {/* The retired All/Social/Actionable feed tabs are GONE (the app
         dropped them — the icon row leads with the Feed door now). Doors in
