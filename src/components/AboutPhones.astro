@@ -40,7 +40,7 @@ import AppIcon from './AppIcon.astro';
         dropped them — the icon row leads with the Feed door now). Doors in
         the platform's real order: search · post · assistant, the hairline,
         then Feed and this group's own rooms. */}
-    <div class="ph-doors" aria-hidden="true">
+    <div class="ph-doors ph-doors--tools" aria-hidden="true">
       <span class="ph-door">
         <span class="ph-door-circ"><AppIcon name="search" size={13} /></span>
         <em>Search</em>
@@ -53,7 +53,8 @@ import AppIcon from './AppIcon.astro';
         <span class="ph-door-circ"><AppIcon name="brain" size={13} /><span class="ph-door-slash"></span></span>
         <em>AI</em>
       </span>
-      <span class="ph-doors-gap"></span>
+    </div>
+    <div class="ph-doors ph-doors--lenses" aria-hidden="true">
       <span class="ph-door">
         <span class="ph-door-circ"><AppIcon name="newsfeed" size={13} /></span>
         <em>Feed</em>
@@ -143,12 +144,12 @@ import AppIcon from './AppIcon.astro';
     text-transform: uppercase; color: var(--sky); margin-top: 2px;
   }
   /* A space's home screen: avatar, name, kind — no banner behind it. */
-  .ph-space { text-align: center; padding: 6px 14px 6px; }
+  .ph-space { text-align: center; padding: 0 14px 4px; margin-top: -14px; }
   .ph-space-ava {
     width: 52px; height: 52px; border-radius: 50%;
     object-fit: cover; display: inline-block;
   }
-  .ph-space-name { font-family: var(--font-display); font-size: 15px; color: var(--ink); margin-top: 7px; line-height: 1.2; }
+  .ph-space-name { font-family: var(--font-display); font-size: 23px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.15; }
   .ph-space-kind {
     font-size: 10.5px; color: var(--ink-muted); margin-top: 2px;
     display: inline-flex; align-items: center; gap: 5px;
@@ -176,6 +177,10 @@ import AppIcon from './AppIcon.astro';
     transform: rotate(-45deg); border-radius: 1px;
   }
   .ph-door--aioff em { color: var(--ink-faint); }
+  /* Stacked like the app (founder 2026-12-02): search · post · AI on top,
+     a gray hairline, then Feed and the group's rooms below. */
+  .ph-doors--tools { justify-content: flex-start; gap: 14px; padding: 0 22px 7px; border-bottom: 0.5px solid var(--bone-edge); margin: 0 14px 7px; padding-left: 8px; }
+  .ph-doors--tools .ph-door { flex: 0 0 auto; }
   .ph-doors-gap { width: 1px; align-self: stretch; background: var(--bone-edge); flex-shrink: 0; margin: 2px 3px; }
   /* THE CONVERSATION (refreshed 2026-10-05 to the app's real grammar):
      Claude's bubbles sit LEFT with the silicon face beside them, yours sit
