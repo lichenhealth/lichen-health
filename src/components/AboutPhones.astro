@@ -26,10 +26,15 @@ import AppIcon from './AppIcon.astro';
   <PhoneFrame initial="K" active="home" avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/kai.jpg">
     {/* The group's photo is the frozen header (founder 2026-12-01): it rides
         the top bar's mark slot, and the course scrolls up under it. */}
-    <img slot="center" class="ph-mark-img" src="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg" alt="" loading="lazy" />
+    {/* The group's KIND rides a small gray-ringed disc on its photo, the
+        app's section-badge grammar (founder 2026-12-02: "the group icon
+        should be next to the eagle with a little circle around it"). */}
+    <span slot="center" class="ph-mark-wrap">
+      <img class="ph-mark-img" src="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg?v=2" alt="" loading="lazy" />
+      <span class="ph-mark-badge"><AppIcon name="groups" size={11} /></span>
+    </span>
     <div class="ph-space">
       <p class="ph-space-name">Eagle Cohort</p>
-      <p class="ph-space-kind">Group <AppIcon name="groups" size={15} /></p>
     </div>
     {/* The retired All/Social/Actionable feed tabs are GONE (the app
         dropped them — the icon row leads with the Feed door now). Doors in
@@ -97,6 +102,14 @@ import AppIcon from './AppIcon.astro';
 
 <style>
   .ph-mark-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .ph-mark-wrap { position: relative; width: 100%; height: 100%; display: block; }
+  .ph-mark-badge {
+    position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--bone-warm, #F7F5F0); border: 1px solid #979797; color: #6B7479;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ph-mark-wrap .ph-mark-badge :global(svg) { width: 11px; height: 11px; }
+  .ph-mark-wrap .ph-mark-badge :global(svg *) { stroke-width: 1px; }
   .ph-row-todo { color: var(--ink-faint); }
   .ph-pair {
     display: flex; justify-content: center; gap: var(--s-6);
