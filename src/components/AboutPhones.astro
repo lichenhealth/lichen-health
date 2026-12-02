@@ -26,12 +26,10 @@ import AppIcon from './AppIcon.astro';
   <PhoneFrame initial="K" active="home" avatarSrc="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/kai.jpg">
     {/* The group's photo is the frozen header (founder 2026-12-01): it rides
         the top bar's mark slot, and the course scrolls up under it. */}
-    {/* The group's KIND rides a small gray-ringed disc on its photo, the
-        app's section-badge grammar (founder 2026-12-02: "the group icon
-        should be next to the eagle with a little circle around it"). */}
+    {/* No kind badge: the name under the photo says where you are, as in the
+        app (founder 2026-12-02). */}
     <span slot="center" class="ph-mark-wrap">
       <img class="ph-mark-img" src="https://mjqnaevertyzgjlpwynr.supabase.co/storage/v1/object/public/avatars/seed-about/eagle-cohort-line.jpg?v=2" alt="" loading="lazy" />
-      <span class="ph-mark-badge"><AppIcon name="groups" size={11} /></span>
     </span>
     <div class="ph-space">
       <p class="ph-space-name">Eagle Cohort</p>
@@ -149,7 +147,7 @@ import AppIcon from './AppIcon.astro';
     width: 52px; height: 52px; border-radius: 50%;
     object-fit: cover; display: inline-block;
   }
-  .ph-space-name { font-family: var(--font-display); font-size: 23px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.15; }
+  .ph-space-name { font-family: var(--font-display); font-size: 23px; font-weight: 500; color: var(--ink); margin: 0; line-height: 1.15; }
   .ph-space-kind {
     font-size: 10.5px; color: var(--ink-muted); margin-top: 2px;
     display: inline-flex; align-items: center; gap: 5px;
