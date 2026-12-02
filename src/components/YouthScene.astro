@@ -13,15 +13,15 @@ const PLANTS = '#98BE4D';
 const PLANTS_DEEP = '#5E7F24';
 interface Stop {
   emoji: string; x: number; y: number;
-  name: string; sub: string; sub2?: string; sub2color?: string;
+  name: string; sub: string; sub2?: string; sub3?: string; sub2color?: string;
   lx: number; ly: number; anchor: 'start' | 'end' | 'middle';
 }
 const YOUTH_STOPS: Stop[] = [
-  { emoji: '👧', x: 44, y: 48, name: 'Ruby, nine', sub: 'learning to knit', lx: 46, ly: 82, anchor: 'middle' },
-  { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'teaches what she knows', sub2: 'drawn back into community', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
-  { emoji: '🧶', x: 112, y: 136, name: 'what they make', sub: 'Ruby’s mom lists it on', sub2: 'Art and Marketplace', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
-  { emoji: '🤲', x: 268, y: 150, name: 'her mom', sub: 'agrees a fair split', sub2: 'with the elder', lx: 262, ly: 180, anchor: 'middle' },
-  { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches Ruby to budget', sub2: 'and to share fairly', lx: 96, ly: 244, anchor: 'middle' },
+  { emoji: '👧', x: 44, y: 48, name: 'Ruby, 9', sub: 'learning to knit', lx: 46, ly: 82, anchor: 'middle' },
+  { emoji: '👵', x: 190, y: 60, name: 'an elder', sub: 'teaches the craft she’s mastered', sub2: 'feels included in the community', sub2color: PLANTS_DEEP, lx: 212, ly: 56, anchor: 'start' },
+  { emoji: '🧶', x: 112, y: 136, name: 'what they make', sub: 'Ruby lists on Art and', sub2: 'Marketplace, with her', sub3: 'mom’s supervision', sub2color: 'var(--peach-deep)', lx: 92, ly: 132, anchor: 'end' },
+  { emoji: '🤲', x: 268, y: 150, name: 'her mom', sub: 'supervises her storefront', sub2: 'and loops in the elder', lx: 262, ly: 180, anchor: 'middle' },
+  { emoji: '✨', x: 96, y: 214, name: 'her AI Partner', sub: 'teaches Ruby to budget', sub2: 'and helps the elder', sub3: 'become tech savvy', lx: 96, ly: 244, anchor: 'middle' },
 ];
 ---
 <ScenePair eyebrow="Young people · Ruby's first web">
@@ -29,8 +29,8 @@ const YOUTH_STOPS: Stop[] = [
     <img style="aspect-ratio:3/2;object-position:50% 30%" src="/img/2026/01/ruby-knitting.jpg" alt="An elder sits with her arms around Ruby, guiding her hands as they knit a pink scarf together." loading="lazy" />
     <figcaption style="margin:6px 2px 0;font-size:11px;color:var(--ink-faint);text-align:right">Photo: <a href="https://www.pexels.com/photo/grandmother-showing-girl-how-to-knit-5691914/" style="color:inherit">Alex Green, Pexels</a></figcaption>
   </figure>
-  <svg slot="map" viewBox="0 0 340 276" role="img"
-    aria-label="A map route: Ruby, nine, is learning to knit from an elder in her community; Ruby&rsquo;s mom lists what they make together on Art and Marketplace and agrees a fair split with the elder; what flows back to the elder is Current-cy and a family; Ruby&rsquo;s AI Partner teaches her to budget and to share fairly.">
+  <svg slot="map" viewBox="0 0 340 290" role="img"
+    aria-label="A map route: Ruby, 9, is learning to knit from an elder in her community, who teaches the craft she has mastered and feels included in the community; Ruby lists what they make on Art and Marketplace with her mom&rsquo;s supervision; her mom supervises her storefront and loops in the elder; Ruby&rsquo;s AI Partner teaches her to budget and helps the elder become tech savvy.">
     <path d="M-10,104 q45,-12 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.5" />
     <path d="M-10,180 q45,10 90,0 t90,0 t90,0 t90,0" fill="none" stroke="var(--bone-edge)" stroke-width="0.9" opacity="0.4" />
     <path d="M44,48 C92,20 148,34 190,60 C222,82 152,110 112,136 C82,156 200,140 268,150"
@@ -39,8 +39,6 @@ const YOUTH_STOPS: Stop[] = [
       fill="none" stroke={PLANTS} stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.85" />
     <path d="M260,136 C250,112 212,106 194,80" fill="none" stroke={PLANTS_DEEP} stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" marker-end="url(#ruby-back)" />
     <defs><marker id="ruby-back" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={PLANTS_DEEP} /></marker></defs>
-    <text x="300" y="108" font-size="9" font-style="italic" fill="var(--peach-deep)" text-anchor="middle">Current-cy</text>
-    <text x="300" y="120" font-size="9" font-style="italic" fill={PLANTS_DEEP} text-anchor="middle">and a family</text>
     {YOUTH_STOPS.map((s) => (
       <g>
         <circle cx={s.x} cy={s.y} r="16" fill="var(--bone-warm)" stroke="var(--bone-edge)" stroke-width="1.2" />
@@ -48,14 +46,15 @@ const YOUTH_STOPS: Stop[] = [
         <text x={s.lx} y={s.ly} font-size="10.5" font-weight="600" fill="var(--ink)" text-anchor={s.anchor}>{s.name}</text>
         <text x={s.lx} y={s.ly + 12} font-size="9" font-style="italic" fill="var(--ink-soft)" text-anchor={s.anchor}>{s.sub}</text>
         {s.sub2 && <text x={s.lx} y={s.ly + 24} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub2}</text>}
+        {s.sub3 && <text x={s.lx} y={s.ly + 36} font-size="9" font-style="italic" fill={s.sub2color} text-anchor={s.anchor}>{s.sub3}</text>}
       </g>
     ))}
   </svg>
 
-  <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, nine, tells her AI Partner that the scarves she knits with Mei are on Art and Marketplace and two buyers have asked about them. Claude explains that her mom Jia is working out a fair split with Mei, that Ruby's share arrives as Current-cy in her own name, and offers to help her save some of it." />
+  <PhoneShot slot="phone" src="/screens/about-ruby.jpg" alt="Ruby, 9, tells her AI Partner that the scarves she knits with May Wong have two buyers on Marketplace. Claude tags her mom, Jia Chen, says it has scheduled a time for Jia and May to agree how to split the revenue, and that it is helping May's AI Partner set up an online marketplace that can be Ruby's storefront until she's 18." />
 
   <Fragment slot="capmap">
-    Ruby is nine, and an elder in her community is teaching her to knit. Most families today
+    Ruby is 9, and an elder in her community is teaching her to knit. Most families today
     are small and stretched, and elders are often left isolated, when they&rsquo;re meant to be
     our wise stewards. On Lichen, the two of them found each other.
   </Fragment>
